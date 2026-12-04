@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 5 - Midterm Test 1 (Lessons 1&ndash;10)</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 5 &mdash; Midterm Test 1 (Lessons 1&ndash;10)</h1>
+<p>Read the passage. Choose the best answer for each sentence or question about a bold word.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Test: M1 &nbsp;·&nbsp; Questions: 12 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div class="passage">
+    <h2>The Early Days of Air Travel</h2>
+    <p>When passenger air travel was <b>introduced</b> to Europe in the 1920s, it was at first rough and uncomfortable. The planes were noisy, unheated, and able to hold only a few people. However, flying from England to France was much quicker than crossing the English Channel by boat. A plane could <b>depart</b> from London and arrive in Paris in a mere three hours. It was no wonder the number of Europeans traveling by plane <b>soared</b> during this decade.</p>
+    <p>Airlines did all they could to make flying attractive and to convince the public that air travel was a <b>superior</b> form of transportation. They emphasized, of course, the speed of planes. They also stressed that flying was safe. They tried many things to <b>lure</b> customers. Some airlines even called attention to some <b>celebrated</b> people who calmly traveled by air.</p>
+    <p>Over the next twenty years, <b>substantial</b> changes took place in air travel. The planes became quieter and more comfortable. Meals were served on the flights. In America, the first air &ldquo;hostess,&rdquo; a trained nurse, was hired in 1930. Traveling in an American DC3 was the height of luxury in the 1930s. DC3 airplanes carried no more than fourteen passengers. Sleeping platforms folded down from a wall, and curtains provided privacy as the passengers slept. In the morning, they were <b>roused</b> by a crew member bringing breakfast foods and hot <b>beverages</b> on a tray. By 1932, the <b>duration</b> of a cross-country flight&mdash;with several stops&mdash;had been reduced to twenty-four hours.</p>
+    <p>Air travel has taken great steps forward since its early days. After all, our <b>gigantic</b> planes cross the continent in no more than six hours. However, some passengers who have become <b>accustomed</b> to being cramped in narrow seats for the entire afternoon cannot help but wonder if every change has been for the better.</p>
+  </div>
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "M1";
+const LESSON_NUM = 101;
+const NO_SHUFFLE = true;
+const NO_SAVE = true;
+const RESULT_LABEL = "Midterm Test 1";
+const QUESTIONS = [
+{"q": "Read this sentence from the passage. <i>When passenger air travel was <b>introduced</b> to Europe in the 1920s, it was at first rough and uncomfortable.</i> What does <b>introduced</b> mean in this passage?", "o": ["made known by name", "brought into use", "called to someone's attention", "welcomed as a guest speaker"], "a": 1},
+{"q": "Read this sentence from the passage. <i>A plane could <b>depart</b> from London and arrive in Paris in a mere three hours.</i> A SYNONYM for <b>depart</b> is", "o": ["arrive.", "arise.", "leave.", "escalate."], "a": 2},
+{"q": "Read these words from the passage. <i>. . . the number of Europeans traveling by plane <b>soared</b> during this decade . . .</i> In this passage, <b>soared</b> means", "o": ["suddenly became greater.", "flew like a bird.", "coasted.", "began to descend."], "a": 0},
+{"q": "Read these words from the passage. <i>. . . air travel was a <b>superior</b> form of transportation.</i> What is another word for <b>superior</b>?", "o": ["speedy", "useful", "reasonable", "excellent"], "a": 3},
+{"q": "Read this sentence from the passage. <i>They tried many things to <b>lure</b> customers.</i> What is a SYNONYM for <b>lure</b>?", "o": ["bait", "trick", "attract", "comfort"], "a": 2},
+{"q": "Read these words from the passage. <i>Some airlines even called attention to some <b>celebrated</b> people . . .</i> What is a SYNONYM for <b>celebrated</b>?", "o": ["rich", "famous", "fearless", "remarkable"], "a": 1},
+{"q": "Read this sentence from the passage. <i>Over the next 20 years, <b>substantial</b> changes took place in air travel.</i> What does <b>substantial</b> mean in this passage?", "o": ["very heavy", "sudden", "expensive", "many"], "a": 3},
+{"q": "Read these words from the passage. <i>. . . they were <b>roused</b> by a crew member . . .</i> What is a SYNONYM for <b>roused</b>?", "o": ["awakened", "fed", "excited", "called"], "a": 0},
+{"q": "Read these words from the passage. <i>. . . bringing breakfast foods and hot <b>beverages</b> . . .</i> A SYNONYM for <b>beverages</b> is", "o": ["towels.", "water.", "drinks.", "cereals."], "a": 2},
+{"q": "Read these words from the passage. <i>. . . the <b>duration</b> of a cross-country flight . . .</i> In this passage, <b>duration</b> means", "o": ["the speed of the flight.", "the length of the flight.", "the distance of the flight.", "the number of people on the flight."], "a": 1},
+{"q": "Read this sentence from the passage. <i>After all, our <b>gigantic</b> planes cross the continent in no more than six hours.</i> What is a SYNONYM for <b>gigantic</b>?", "o": ["huge", "noisy", "uncomfortable", "modern"], "a": 0},
+{"q": "Read these words from the passage. <i>. . . some passengers who have become <b>accustomed</b> to being cramped in narrow seats . . .</i> What does this mean?", "o": ["Some passengers are directed to narrow seats.", "Some passengers are hostile to narrow seats.", "Some passengers are assigned to narrow seats.", "Some passengers are used to sitting in narrow seats."], "a": 3}
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

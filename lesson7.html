@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 5 - Lesson 7 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 5 &mdash; Lesson 7 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L7 &nbsp;·&nbsp; Questions: 36 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L7";
+const LESSON_NUM = 7;
+const QUESTIONS = [
+{"q": "Find an ANTONYM for each bold word. David gave Helena a frigid nod.", "o": ["slow", "gloomy", "cruel", "friendly"], "a": 3},
+{"q": "Find an ANTONYM for each bold word. Before she became an astronaut, Sally Ride was fascinated by astronomy.", "o": ["attracted", "bored", "confused", "surprised"], "a": 1},
+{"q": "Find an ANTONYM for each bold word. Jain gave us a feeble excuse for being late.", "o": ["short", "unclear", "terse", "believable"], "a": 3},
+{"q": "Find an ANTONYM for each bold word. Deposit the money in your savings account.", "o": ["remove", "put", "ignore", "count"], "a": 0},
+{"q": "Find an ANTONYM for each bold word. There's a remote chance that he'll win the race.", "o": ["slim", "possible", "upsetting", "great"], "a": 3},
+{"q": "Find an ANTONYM for each bold word. That sofa bed is a substantial piece of furniture.", "o": ["heavy", "small", "useful", "ugly"], "a": 1},
+{"q": "Find an ANTONYM for each bold word. The team was shocked by the coach's harsh words.", "o": ["kind", "ordinary", "expected", "discouraging"], "a": 0},
+{"q": "Rashid needs to wear formal attire to his brother's party. What should he wear?", "o": ["a suit and tie", "a bathing suit", "a T-shirt and shorts", "his pajamas"], "a": 0},
+{"q": "A substantial loss is a", "o": ["sudden loss.", "great loss.", "small loss.", "discouraging loss."], "a": 1},
+{"q": "Which of the following walks with a waddle?", "o": ["a crow", "a runner", "a duck", "a dancer"], "a": 2},
+{"q": "The rugby team deposited their equipment in the locker room. What does deposited mean in this sentence?", "o": ["locked up", "used", "repaired", "laid down"], "a": 3},
+{"q": "A colony of mushrooms is growing on the lawn. The mushrooms are", "o": ["scattered all over.", "clustered together.", "all the same size and shape.", "going to be there for a short while."], "a": 1},
+{"q": "The workers will be compensated for working overtime. They will be", "o": ["told to work more quickly.", "lectured by the boss.", "paid extra money.", "questioned about their work habits."], "a": 2},
+{"q": "Which of the following is most likely to have a remote control?", "o": ["a shower", "an oven", "a television", "a microscope"], "a": 2},
+{"q": "The class president has very rigid ideas. This means that", "o": ["she likes to share her ideas with others.", "she is very intelligent.", "she comes up with unusual solutions to problems.", "nothing will change her way of thinking."], "a": 3},
+{"q": "You might huddle on the floor of your closet if you are", "o": ["trying to hide.", "looking for a shoe.", "cleaning your closet.", "throwing things in there to hide them."], "a": 0},
+{"q": "A solitary hiker is", "o": ["hiking alone.", "highly experienced.", "leading a group.", "walking very slowly."], "a": 0},
+{"q": "There is a deposit of silt at the mouth of the river. What does deposit mean in this sentence?", "o": ["something taken away", "something laid down", "a mountain", "a brook"], "a": 1},
+{"q": "The team huddled on the field. They", "o": ["played well.", "were defeated.", "practiced.", "gathered together."], "a": 3},
+{"q": "Harsh colors are", "o": ["bright and cheerful.", "unpleasant.", "soft and pale.", "glossy."], "a": 1},
+{"q": "Ms. Medina's town was very remote and had just one dirt road running through it. What does remote mean in this sentence?", "o": ["cold", "old", "far away", "small"], "a": 2},
+{"q": "André lost his friend's favorite baseball card and he wants to compensate her. What should he do?", "o": ["buy her another baseball card", "buy her a soda", "apologize", "ask to borrow another baseball card"], "a": 0},
+{"q": "New York was once a colony of the Netherlands. This means that New York", "o": ["once traded with the Netherlands.", "once fought the Netherlands in a war.", "once ruled the Netherlands.", "once had legal ties to the Netherlands."], "a": 3},
+{"q": "A person who waddles", "o": ["is an excellent swimmer.", "can never make up his mind.", "sways from side to side when he walks.", "makes many mistakes."], "a": 2},
+{"q": "There was a solitary cloud in the sky. The cloud was", "o": ["dark and threatening.", "the only one in the sky.", "shaped like a familiar object.", "passing quickly."], "a": 1},
+{"q": "When you make a deposit at the bank, you are", "o": ["applying for a job.", "applying for a credit card.", "taking money out of your account.", "putting money into your account."], "a": 3},
+{"q": "Robyn said, \"Shackleton's Antarctic Adventure was a fascinating movie.\" How did Robyn feel about the movie?", "o": ["It was long and boring.", "It was difficult to understand.", "It was interesting and exciting.", "It was scary and upsetting."], "a": 2},
+{"q": "When would you be most likely to write a formal letter?", "o": ["to complain about the service you received at a restaurant", "to thank your grandparents for your birthday present", "to send a postcard to your friend", "to invite your cousin to your graduation party"], "a": 0},
+{"q": "If something makes you feeble, it makes you", "o": ["laugh a long time.", "think very hard about something.", "feel weak.", "feel sorry."], "a": 2},
+{"q": "The sheep were in a huddle beside the barn. The sheep were", "o": ["grazing peacefully.", "crowded together.", "in a line.", "making a lot of noise."], "a": 1},
+{"q": "As compensation for missing her basketball game, Gabby's dad took her to the park. Why did he take her to the park?", "o": ["He felt sorry that he missed the game and wanted to make it up to her.", "He thought that she needed to practice basketball.", "He wanted to play basketball with his friends.", "He does not enjoy playing basketball."], "a": 0},
+{"q": "The settlers in North Dakota lived under harsh conditions. They", "o": ["never had to worry about good harvests.", "often had pleasant rainstorms.", "had to follow the rules of the community.", "had to struggle with freezing winters."], "a": 3},
+{"q": "Owen was worried that his brother was acting remote. How was his brother acting?", "o": ["distant and isolated", "childish and immature", "forgetful and absent-minded", "angry and cruel"], "a": 0},
+{"q": "Rachel resembles her grandmother in many ways. This means that Rachel", "o": ["does not get along with her grandmother.", "is very fond of her grandmother.", "takes care of her grandmother.", "looks and acts like her grandmother."], "a": 3},
+{"q": "Which of the following is rigid?", "o": ["ice cream", "a ball of twine", "a steel rod", "a bag of rice"], "a": 2},
+{"q": "What could make someone feel frigid?", "o": ["lying in the shade on a hot day", "waiting for the bus on a cold winter morning", "hearing a spooky sound in the night", "eating a very large meal"], "a": 1},
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

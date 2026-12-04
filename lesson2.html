@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 5 - Lesson 2 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 5 &mdash; Lesson 2 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L2 &nbsp;·&nbsp; Questions: 34 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L2";
+const LESSON_NUM = 2;
+const QUESTIONS = [
+{"q": "Find a SYNONYM for each bold word. Purple is a combination of blue and red.", "o": ["opposite", "example", "mix", "result"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. Was he able to purchase the tickets?", "o": ["locate", "buy", "provide", "sell"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. We tried to make fresh salsa, but it tasted bland.", "o": ["smooth", "salty", "delicious", "flavorless"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. The aroma of rosemary filled the garden.", "o": ["beauty", "brightness", "smell", "quality"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. The fire consumed three blocks of the downtown area.", "o": ["skipped", "destroyed", "scorched", "wilted"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. That cluster of stars is called Orion's Belt.", "o": ["group", "line", "pattern", "glitter"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. One metric ton and 2,204 pounds are equivalent measures.", "o": ["different", "equal", "large", "small"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. There are cold beverages in the refrigerator.", "o": ["desserts", "drinks", "snacks", "salads"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. Amanda craves new experiences.", "o": ["desires", "fears", "encounters", "ignores"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. Mr. Yamamoto cultivates potatoes.", "o": ["dislikes", "prepares", "sells", "grows"], "a": 3},
+{"q": "To introduce two people, you must", "o": ["want to get to know them.", "know their names.", "be sure they are friends.", "pretend not to see them."], "a": 1},
+{"q": "Calcium helps prevent brittle bones. Brittle bones", "o": ["improve your posture.", "are unusually strong.", "break easily.", "make you appear taller."], "a": 2},
+{"q": "What is the best way to extract a splinter?", "o": ["Use tweezers to pull it out.", "Flatten it with a small hammer.", "Sand it with sandpaper.", "Put an ice cube on it."], "a": 0},
+{"q": "After the principal's introduction, Mr. Sills stood up and gave his speech. Which best describes what the principal did?", "o": ["He gave a long speech.", "He embarrassed himself.", "He presented a slide show.", "He told the audience who Mr. Sills was."], "a": 3},
+{"q": "We were surprised by the tropical air in the greenhouse. In this sentence, tropical means", "o": ["sweet-smelling.", "hot and dry.", "hot and moist.", "cold and damp."], "a": 2},
+{"q": "Which of the following does a car consume?", "o": ["gears and wheels", "passengers", "repair work", "gasoline"], "a": 3},
+{"q": "To cultivate a child's interest in dance is to", "o": ["discourage it.", "encourage it.", "not pay any attention to it.", "make fun of it."], "a": 1},
+{"q": "Vikram introduced his guests to traditional Indian foods. This means that", "o": ["Vikram had his guests meet the cook in an Indian restaurant.", "Vikram asked his guests to cook Indian food.", "Vikram's guests ate Indian food for the first time.", "Vikram's guests already enjoyed eating Indian food."], "a": 2},
+{"q": "An extract from a book is", "o": ["a review of the book.", "a part that has been taken out of a book.", "a summary of a book.", "the illustrations in a book."], "a": 1},
+{"q": "Canada exports lumber. This means that lumber is", "o": ["prepared in Canada and shipped to other countries.", "prepared in other countries and shipped to Canada.", "highly taxed in Canada.", "hard to find in China."], "a": 0},
+{"q": "America obtained valuable territory from France through the Louisiana Purchase in 1803. This means that America", "o": ["lost the territory during a war with France.", "sold the territory to France.", "bought the territory from France.", "traded the territory for a piece of land in France."], "a": 2},
+{"q": "The introduction to a book can be found", "o": ["in the front of the book.", "on the back cover of the book.", "in the back pages of the book.", "in a magazine or newspaper."], "a": 0},
+{"q": "Kareem was able to extract some information from his brother about the surprise party. What does extract mean in this sentence?", "o": ["promise to someone", "plan ahead of time", "spread secretly", "obtain with difficulty"], "a": 3},
+{"q": "Mr. Martin made bland conversation with the woman sitting next to him on the plane. Their conversation was probably", "o": ["lively.", "upsetting.", "unexciting.", "in a foreign language."], "a": 2},
+{"q": "Which of the following is a tropical place?", "o": ["the Amazon rainforest", "the South Pole", "the Pacific Ocean", "New York City"], "a": 0},
+{"q": "Which of the following is the equivalent of twenty-five cents?", "o": ["a dollar", "a quarter", "a dime", "a nickel"], "a": 1},
+{"q": "Tae kwon do usually consumes Amy's weekends. This means that on weekends Amy", "o": ["has time for nothing else but tae kwon do.", "has no time for tae kwon do.", "often skips her tae kwon do lesson.", "practices tae kwon do at dinnertime."], "a": 0},
+{"q": "Rico had a craving for a tomato and cheese sandwich. In this sentence, craving means", "o": ["a lunchbox.", "a recipe.", "a strong desire.", "a strong dislike."], "a": 2},
+{"q": "If you are unhappy with a purchase you made, what might you be able to do?", "o": ["Ask the person who gave it to you to take it back.", "Practice harder so that you will do better next time.", "Take it back to the store and exchange it for something else.", "Ask whether you can choose another subject."], "a": 2},
+{"q": "Computers were introduced to people's homes in the early 1980s. This means that home computers", "o": ["were invented at that time.", "came into common use at that time.", "were first thought of at that time.", "were experimented with at that time."], "a": 1},
+{"q": "The player's fans clustered around her. This means that the fans", "o": ["were making a lot of noise.", "gathered near her.", "were shoving against her.", "were running in circles."], "a": 1},
+{"q": "The chef combined the chocolate, raspberries, and cookie crumbs. What did the chef do with these ingredients?", "o": ["She ate them.", "She spilled them.", "She mixed them.", "She chopped them."], "a": 2},
+{"q": "To cultivate the land for his flower garden, Mr. Renski should", "o": ["put up a fence.", "plant seeds.", "turn and fertilize the soil.", "draw a diagram."], "a": 2},
+{"q": "Cotton was one of America's major exports in the 1800s. This means that cotton was", "o": ["a foreign product that was shipped to America.", "a product that was needed by many American factories.", "an American product that was shipped to other countries.", "a raw material that was especially rare and valuable in America."], "a": 2},
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

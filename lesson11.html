@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 5 - Lesson 11 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 5 &mdash; Lesson 11 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L11 &nbsp;·&nbsp; Questions: 33 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L11";
+const LESSON_NUM = 11;
+const QUESTIONS = [
+{"q": "Find a SYNONYM for each bold word. New technologies accelerated change in the 20th century.", "o": ["challenged", "guided", "slowed", "hurried"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. She performed a methodical search for the missing report.", "o": ["nervous", "orderly", "optimistic", "careless"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. Kim exulted over her test score.", "o": ["rejoiced", "cried", "apologized", "repented"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. The sea air is bracing.", "o": ["windy", "smelly", "refreshing", "warm"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. Jessie is anxious to go on vacation.", "o": ["packing", "reluctant", "planning", "eager"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. Dr. Halloran sauntered down the street.", "o": ["darted", "strolled", "staggered", "waddled"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. One stall at the fair had bamboo plants for sale.", "o": ["booth", "person", "florist", "family"], "a": 0},
+{"q": "Find an ANTONYM for each bold word. What is the maximum number of people that can be seated in this auditorium?", "o": ["average", "largest", "smallest", "usual"], "a": 2},
+{"q": "Find an ANTONYM for each bold word. His solo skating routine received a lot of applause.", "o": ["dull", "dancing", "clumsy", "team"], "a": 3},
+{"q": "Find an ANTONYM for each bold word. I have confidence in her ability to do the work.", "o": ["belief", "certainty", "doubt", "recommendations"], "a": 2},
+{"q": "Find an ANTONYM for each bold word. We were exultant after the championship game.", "o": ["jubilant", "restless", "depressed", "tired"], "a": 2},
+{"q": "Find an ANTONYM for each bold word. Quiet, everyone! It's time to proceed.", "o": ["begin", "pause", "eliminate", "continue"], "a": 1},
+{"q": "What is most likely to cause anxiety?", "o": ["giving a speech", "getting a haircut", "listening to music", "buying groceries"], "a": 0},
+{"q": "Justin tried to stall his punishment. This means that he tried to", "o": ["blame someone else for what he'd done.", "shorten his punishment.", "put his punishment off.", "get out of his punishment altogether."], "a": 2},
+{"q": "Which of the following might need a brace?", "o": ["a sandwich", "a flat tire", "a broken lamp", "a sprained ankle"], "a": 3},
+{"q": "I am in contact with the babysitter. This means that", "o": ["the babysitter and I agree on most things.", "the babysitter and I communicate.", "the babysitter will be over shortly.", "the babysitter lives near me."], "a": 1},
+{"q": "What could be scary about soloing?", "o": ["You might lose your music.", "You could lose your balance.", "The boat could tip over.", "No one else is there to help you fly the plane."], "a": 3},
+{"q": "Jorge and Christine took a saunter along the trail. They", "o": ["walked slowly.", "rode their bikes.", "took photographs.", "took a guest."], "a": 0},
+{"q": "A nonchalant person seems to", "o": ["be afraid of challenges.", "take nothing seriously.", "act rudely at times.", "fear the worst."], "a": 1},
+{"q": "Which of the following is most likely to be kept in a stall?", "o": ["a car", "a horse", "bags of flour", "an airplane"], "a": 1},
+{"q": "What might be described in terms of its altitude?", "o": ["a racecar", "a difficult student", "a mountain", "a sailboat"], "a": 2},
+{"q": "He tried to brace himself for the bad news. In this sentence, brace means", "o": ["ask.", "prepare.", "inform.", "punish."], "a": 1},
+{"q": "How would you contact a classmate?", "o": ["by politely explaining he has made a mistake", "by choosing to be his partner", "by signing up for the same classes", "by calling or e-mailing him"], "a": 3},
+{"q": "Something told in confidence should be", "o": ["kept secret.", "reported honestly to others.", "immediately suspected.", "reported to the police."], "a": 0},
+{"q": "When a car accelerates, it", "o": ["loses power.", "is getting old.", "goes faster.", "should be taken to a mechanic."], "a": 2},
+{"q": "A bassoon solo is performed", "o": ["by an orchestra.", "very slowly.", "at the beginning of the program.", "by only one musician."], "a": 3},
+{"q": "If a table seats a maximum of twelve diners, then", "o": ["at least twelve diners can sit there.", "no more than twelve diners can sit there.", "no fewer than twelve diners should use the table.", "the twelve diners must share their table with others."], "a": 1},
+{"q": "What might make you feel confident before a math test?", "o": ["being weak in math", "sleeping poorly the night before", "studying hard", "skipping breakfast"], "a": 2},
+{"q": "What could be used to brace a young lemon tree?", "o": ["a hose", "a shovel", "some plant food", "a wooden stake"], "a": 3},
+{"q": "What might make a motorcycle stall?", "o": ["polishing it", "having it tuned up", "driving at night", "running out of gas"], "a": 3},
+{"q": "A hangar is", "o": ["a building to shelter planes.", "an object that clothing is hung on.", "a flight school.", "something that holds up something else."], "a": 0},
+{"q": "Sammy's parents are anxious. They often", "o": ["sleep very soundly.", "worry about him when he is late.", "plan exciting vacations.", "are very proud of him."], "a": 1},
+{"q": "You should avoid contact with poison oak. In other words, you should not", "o": ["grow it.", "look at it.", "touch it.", "eat it."], "a": 2},
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

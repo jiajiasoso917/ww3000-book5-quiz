@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 5 - Lesson 19 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 5 &mdash; Lesson 19 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L19 &nbsp;·&nbsp; Questions: 26 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L19";
+const LESSON_NUM = 19;
+const QUESTIONS = [
+{"q": "Find a SYNONYM for each bold word. How many people perished in the Civil War?", "o": ["fought", "enlisted", "died", "starved"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. The riots were a prelude to the revolution.", "o": ["conclusion", "symptom", "introduction", "disadvantage"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. The explorers came upon a stupendous waterfall.", "o": ["amazing", "concealed", "tall", "dangerous"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. I felt a tremor of nervousness as I stepped onto the stage.", "o": ["lack", "decrease", "increase", "shiver"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. The economy is dormant now.", "o": ["prosperous", "inactive", "expanding", "convalescing"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. Dr. Kim and her students excavated the site.", "o": ["dug", "removed", "studied", "concealed"], "a": 0},
+{"q": "Find an ANTONYM for each bold word. Excelsior Geyser produces four thousand gallons of scalding water each minute.", "o": ["hot", "icy", "salty", "dirty"], "a": 1},
+{"q": "Find an ANTONYM for each bold word. It's likely that Corey will be expelled from school.", "o": ["bored", "admitted", "prohibited", "rewarded"], "a": 1},
+{"q": "Find an ANTONYM for each bold word. Erika is a painstaking carpenter.", "o": ["healthy", "generous", "careless", "careful"], "a": 2},
+{"q": "Find an ANTONYM for each bold word. Brian writes elegant prose.", "o": ["unconvincing", "sloppy", "complicated", "superior"], "a": 1},
+{"q": "He encountered the fumes of", "o": ["the garden.", "the boiling water.", "the burning rubber.", "his angry sister."], "a": 2},
+{"q": "To find out the squirrel population of your neighborhood, you should", "o": ["find out what draws them there.", "find a means of counting them.", "find out what they are eating.", "identify their habits."], "a": 1},
+{"q": "The bears are dormant now. They will", "o": ["attack anyone who comes near.", "ignore you as long as you stay out of their way.", "take a rest after they have stopped eating.", "stay in a sleeplike state until spring."], "a": 3},
+{"q": "When we pour the molten syrup in the mold, it will", "o": ["cool and harden.", "soon become liquid.", "freeze our hands if we touch it.", "resemble sand."], "a": 0},
+{"q": "What did scientists do to excavate Pompeii?", "o": ["wrote about its history", "uncovered its buried ruins", "took a tour", "moved there and settled"], "a": 1},
+{"q": "The baby expelled a mouthful of strained peas. In this sentence, expelled means", "o": ["spit out.", "swallowed.", "chewed slowly.", "enjoyed."], "a": 0},
+{"q": "Suffocation is", "o": ["being in a sleeplike state.", "suffering from pain.", "dying for lack of air.", "being pleased with something."], "a": 2},
+{"q": "The geyser erupted, and", "o": ["a mist floated over it.", "the earth was illuminated.", "a column of steaming water burst up.", "snow began to fall."], "a": 2},
+{"q": "That excavation is the site of the future community pool. Excavation means", "o": ["marked-off area.", "platform.", "place where there are ruins.", "dug-out area."], "a": 3},
+{"q": "Where are you most likely to hear a prelude?", "o": ["at a baseball game", "in a movie theater", "at a concert", "in a shopping mall"], "a": 2},
+{"q": "Oregon is not as heavily populated as California. This means that", "o": ["Oregon is not an attractive place to live.", "fewer people live in Oregon.", "the air is purer in Oregon.", "Oregon does not have as much wildlife as California."], "a": 1},
+{"q": "Brittany was scalded when she", "o": ["heard the insult.", "said those unpleasant things.", "spilled hot tea on her hand.", "was late to class."], "a": 2},
+{"q": "Someone is most likely to fume over", "o": ["steak for dinner.", "a hilarious joke.", "a thoughtful question.", "a mean remark."], "a": 3},
+{"q": "To keep the fireflies he had captured from suffocating, Tito", "o": ["gave them plenty of water.", "punched air holes in their container.", "fed them regularly.", "put the container in a dark room."], "a": 1},
+{"q": "The population of a city refers to", "o": ["the number of people living in it.", "the problems that it has.", "the animals living in it.", "the wealth of its citizens."], "a": 0},
+{"q": "The eruption of applause surprised the singer. What does eruption mean in this sentence?", "o": ["steady stream", "abrupt end", "sudden burst", "puny amount"], "a": 2},
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

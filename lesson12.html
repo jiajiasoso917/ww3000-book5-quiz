@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 5 - Lesson 12 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 5 &mdash; Lesson 12 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L12 &nbsp;·&nbsp; Questions: 29 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L12";
+const LESSON_NUM = 12;
+const QUESTIONS = [
+{"q": "Find a SYNONYM for each bold word. The tempestuous debate lasted for three hours.", "o": ["tiresome", "wild", "lukewarm", "confusing"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. Newscasters predicted there'd be a rebellion against the new sales tax.", "o": ["opposition", "agreement", "law", "speech"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. The library restricts borrowing to five books.", "o": ["prohibits", "charges", "limits", "encourages"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. It seldom snows in that part of the country.", "o": ["frequently", "never", "repeatedly", "rarely"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. We are studying Julia de Burgos, a notable poet.", "o": ["musical", "outstanding", "unknown", "early"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. Albert Einstein dedicated his life to science.", "o": ["sacrificed", "donated", "devoted", "introduced"], "a": 2},
+{"q": "Find an ANTONYM for each bold word. The walk through Redwood National Park stimulated Mr. Lew's senses.", "o": ["excited", "irritated", "developed", "dulled"], "a": 3},
+{"q": "Find an ANTONYM for each bold word. Rain is overdue for this time of the year.", "o": ["late", "early", "heavy", "light"], "a": 1},
+{"q": "Find an ANTONYM for each bold word. The school dictates the rules in our classroom.", "o": ["follows", "invents", "determines", "remembers"], "a": 0},
+{"q": "Find an ANTONYM for each bold word. The speaker was in favor of the overthrow of the electoral college.", "o": ["expansion", "destruction", "preservation", "revision"], "a": 2},
+{"q": "Someone who is convalescing might be", "o": ["enjoying a school vacation.", "getting over the flu.", "having a relaxing weekend.", "taking college courses through the Internet."], "a": 1},
+{"q": "A rebel is", "o": ["someone who lives in the Northeast.", "a revolutionary war.", "a government official.", "someone opposed to certain rules."], "a": 3},
+{"q": "Land that is dedicated as a nature preserve is", "o": ["named for a nature preserve.", "located near a nature preserve.", "set aside for use as a nature preserve.", "for sale as a nature preserve."], "a": 2},
+{"q": "Our flashlights failed to penetrate the fog. This means that", "o": ["we could not throw our flashlights very far.", "the flashlights failed to shine deep through the fog.", "the batteries failed because of the dampness.", "the light shone right through the fog."], "a": 1},
+{"q": "Which is an example of a portrait?", "o": ["a photograph of Mt. McKinley", "a painting of Martha Washington", "a miniature sculpture of the Taj Mahal", "a biography of Frederick Douglass"], "a": 1},
+{"q": "A tempest is", "o": ["an angry state of mind.", "a moderate climate.", "a violent storm.", "a defeat of the government."], "a": 2},
+{"q": "Ashleigh had an unusual upbringing. This means that", "o": ["she grew up in unusual circumstances.", "she had a way of bringing up unusual ideas.", "she had an unusual imagination.", "she had an unusual way of bringing up her children."], "a": 0},
+{"q": "Nicole's questions exasperated her brother. He said,", "o": ["\"Let's check the encyclopedia.\"", "\"I'm afraid I don't know the answers.\"", "\"Just be quiet for a while, will you?\"", "\"Let's figure that out together.\""], "a": 2},
+{"q": "What happens when a dictator rules a country?", "o": ["There is a lot of paperwork.", "No one else has a say in the government.", "The government has more work to do.", "Everyone has an equal say in the government."], "a": 1},
+{"q": "The Mexicans overthrew Spain's rule. They", "o": ["were grateful to be ruled by Spain.", "complained about the Spanish.", "ended Spain's control over their country.", "welcomed Spain's rule."], "a": 2},
+{"q": "Which of the following could be dictated?", "o": ["the leader of a country", "the population of a country", "a letter", "a computer"], "a": 2},
+{"q": "Which of the following messages is a restriction?", "o": ["\"This trail goes to Silver Lake.\"", "\"Restrooms can be found at the picnic sites.\"", "\"Ask about times for daily nature walks.\"", "\"Don't bring dogs into the park.\""], "a": 3},
+{"q": "What do rebellious children do?", "o": ["refuse to obey their parents", "make a lot of speeches", "read books about government", "enjoy active games"], "a": 0},
+{"q": "Nick's membership fees are long overdue. This means that", "o": ["they are overpriced.", "he did not pay them on time.", "it is almost time for them to be paid.", "he always pays his dues on time."], "a": 1},
+{"q": "An exasperating situation is one that", "o": ["makes you feel excited and interested.", "makes you want it to last a long time.", "puzzles you.", "leaves you feeling annoyed and irritated."], "a": 3},
+{"q": "A park bench was dedicated to my aunt. This means that", "o": ["it was given to her.", "it was sold to her.", "it has her name on it for all to see.", "it was brought by a shipping company."], "a": 2},
+{"q": "Many colonies overthrow their governments overseas. To overthrow means", "o": ["to earn more money.", "to ask for better living conditions.", "to escape.", "to defeat."], "a": 3},
+{"q": "What can you use to penetrate a tomato?", "o": ["salt", "a hot pan", "a pizza", "a knife"], "a": 3},
+{"q": "The yearbook club rebelled against the rules of the bossy president. The club", "o": ["forgot to pay their dues.", "refused to obey the president's rules.", "elected a new president.", "respected and obeyed their president."], "a": 1}
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

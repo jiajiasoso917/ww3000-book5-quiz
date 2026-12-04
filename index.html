@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 5 - Lesson 1 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 5 &mdash; Lesson 1 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L1 &nbsp;·&nbsp; Questions: 27 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L1";
+const LESSON_NUM = 1;
+const QUESTIONS = [
+{"q": "When you are given a class assignment, you are expected to", "o": ["appear at a certain time.", "sit in a certain place.", "complete a task.", "take charge of other people."], "a": 2},
+{"q": "A patient is someone who is", "o": ["waiting in line at the store.", "being seen by a doctor.", "sitting quietly.", "trying to hurry."], "a": 1},
+{"q": "My aunt will move to Florida after she retires. She will move after she", "o": ["changes jobs.", "makes more money.", "gets very old.", "stops working."], "a": 3},
+{"q": "Two men could not budge the sofa. This was probably because the sofa was", "o": ["too heavy.", "too expensive.", "too old.", "too likely to fall apart."], "a": 0},
+{"q": "If your dog is obedient, it", "o": ["is friendly to strangers.", "bothers your neighbors.", "does what you tell it to do.", "has health problems."], "a": 2},
+{"q": "The radio alerted us to the coming storm. As a result, we", "o": ["did not expect the storm.", "were ready for the storm.", "felt relieved.", "did not expect it to be serious."], "a": 1},
+{"q": "To accustom yourself to life in another country, you must", "o": ["get used to doing things in new ways.", "introduce other people to your customs.", "leave your family behind.", "learn several languages."], "a": 0},
+{"q": "I am looking for a companion for my trip to Mexico. Which of the following is a companion?", "o": ["a tent that I can camp in", "a tour group that I can join", "someone to travel with", "an inexpensive flight"], "a": 2},
+{"q": "Which could be a concept for a new invention?", "o": ["a group of important scientists", "a television commercial for the invention", "an idea for a machine that does your homework", "a scientific lab"], "a": 2},
+{"q": "Which of the following shows obedience?", "o": ["Students use their imaginations.", "Students help one another with their class work.", "Students are noisy.", "Students do what the teacher asks."], "a": 3},
+{"q": "Kayla and her sister were not compatible until they were teenagers. Before they were teenagers, they probably", "o": ["fought a lot.", "were always mistaken for one another.", "got along well.", "shared everything with each other."], "a": 0},
+{"q": "To which of the following can a student be assigned?", "o": ["his or her parents", "the principal's office", "a math group", "a best friend"], "a": 2},
+{"q": "We had our accustomed lunch of peanut butter and banana sandwiches. What does accustomed mean in this sentence?", "o": ["usual", "unusual", "stale", "delicious"], "a": 0},
+{"q": "Good babysitters are always alert. In this sentence, alert means", "o": ["watchful and wide-awake.", "fun and energetic.", "not easily upset.", "trained in first aid."], "a": 0},
+{"q": "Which of the following is most likely to be burly?", "o": ["a baby", "a weight lifter", "a tulip", "a bicycle"], "a": 1},
+{"q": "I was jostled by the crowd in the subway station. I was", "o": ["pleased.", "scared.", "pushed and shoved.", "shocked and surprised."], "a": 2},
+{"q": "After her retirement from banking, Ms. Wong decided to write mystery books. What did Ms. Wong do before she wrote mystery books?", "o": ["She wrote children's books.", "She traveled.", "She worked in banking.", "She did not work."], "a": 2},
+{"q": "A person with a lot of patience is likely to", "o": ["stand in a line for two hours to ride a roller coaster.", "complain if his pizza is not delivered within a half hour.", "be rude to others.", "jump ahead in a long line."], "a": 0},
+{"q": "Which is most likely to be a distraction for someone who is studying?", "o": ["good lighting", "a noisy TV", "an empty house", "notes taken in class"], "a": 1},
+{"q": "You will be most likely to see a pedestrian", "o": ["on a bus.", "in a children's hospital.", "on a horse.", "on a sidewalk."], "a": 3},
+{"q": "Mr. Muñez retires at 10:00 p.m. every night. He", "o": ["reads at 10 p.m. every night.", "watches the news at 10 p.m. every night.", "goes to bed at 10 p.m. every night.", "talks on the telephone at 10 p.m. every night."], "a": 2},
+{"q": "Which of the following gives an alert that there may be a fire?", "o": ["a smoke detector", "a fire hose", "an escape ladder", "a fire extinguisher"], "a": 0},
+{"q": "What would probably happen if there were an obstacle in the road?", "o": ["Traffic would speed up.", "Traffic would slow down or stop.", "People would carpool to work.", "People would not know where to go."], "a": 1},
+{"q": "Professor Mateo has assigned the next chapter in this book. That means that she", "o": ["told her class to read it.", "wrote it.", "discussed it with her class.", "enjoyed reading it herself."], "a": 0},
+{"q": "A person needs be patient in order to", "o": ["eat dinner.", "wait for a delayed train.", "play in a band.", "go into a hospital."], "a": 1},
+{"q": "Cats are accustomed to taking long naps. This means that cats", "o": ["are made restless by taking long naps.", "can be trained to take long naps.", "are used to taking long naps.", "do not like taking long naps."], "a": 2},
+{"q": "What might happen if a passenger distracts the driver of a car?", "o": ["The trip will be more fun.", "The passenger will have to drive.", "They are less likely to get lost.", "An accident might occur."], "a": 3},
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

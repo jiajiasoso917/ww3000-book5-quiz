@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 5 - Lesson 14 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 5 &mdash; Lesson 14 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L14 &nbsp;·&nbsp; Questions: 32 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L14";
+const LESSON_NUM = 14;
+const QUESTIONS = [
+{"q": "Find a SYNONYM for each bold word. The north gate gives you access to the zoo.", "o": ["view", "entry", "shortcut", "directions"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. Two of his classmates taunted the new student.", "o": ["helped", "jeered", "greeted", "accompanied"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. Height is actually not a requirement for professional basketball players.", "o": ["necessity", "advantage", "compensation", "feature"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. The proposed contract provides good health coverage.", "o": ["lacks", "describes", "supplies", "abolishes"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. Though she'd been a delicate child, Rebekkah became a star athlete.", "o": ["lazy", "serious", "strong", "weak"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. A brilliant light was visible at the bridge.", "o": ["dim", "weak", "bright", "flickering"], "a": 2},
+{"q": "Find an ANTONYM for each bold word. The children grew more boisterous as the evening passed.", "o": ["hungry", "quiet", "lively", "cheerful"], "a": 1},
+{"q": "Find an ANTONYM for each bold word. Huckleberry Finn was an idle boy.", "o": ["busy", "smart", "unsatisfactory", "disliked"], "a": 0},
+{"q": "Find an ANTONYM for each bold word. Johnny Appleseed traveled through the wilderness spreading seeds.", "o": ["canyons", "mountains", "foothills", "city"], "a": 3},
+{"q": "Find an ANTONYM for each bold word. Malcolm's parents raised him to be tolerant.", "o": ["unhealthy", "patient", "ashamed", "narrow-minded"], "a": 3},
+{"q": "Find an ANTONYM for each bold word. Of course, Jones Beach is accessible from the highway.", "o": ["hidden", "visible", "unreachable", "approachable"], "a": 2},
+{"q": "Find an ANTONYM for each bold word. The street was illuminated for the festival.", "o": ["undecorated", "dirtied", "deserted", "darkened"], "a": 3},
+{"q": "Which two items are easiest to associate?", "o": ["elevators and windows", "shoes and T-shirts", "peanut butter and jelly", "fish and deer"], "a": 2},
+{"q": "Uncle Saul commented on Kyle's transformation. He said,", "o": ["\u201cYour posture needs improving.\u201d", "\u201cHow you've changed since I last saw you!\u201d", "\u201cThis is a lovely story, Kyle.\u201d", "\u201cI hear that you have changed schools.\u201d"], "a": 1},
+{"q": "Employ common sense when riding your bike. In this sentence, employ means", "o": ["use.", "assign.", "conquer.", "cultivate."], "a": 0},
+{"q": "The plane idled on the runway. This means that", "o": ["it was slowly moving forward for take-off.", "its engine was not running, and it was doing nothing.", "its engine was running, but it was not moving.", "it was gently touching down on the runway."], "a": 2},
+{"q": "A worker's associates are", "o": ["previous bosses.", "only workers higher in rank.", "people with whom he works closely.", "the tasks he performs daily."], "a": 2},
+{"q": "If you have access to a tennis court, you", "o": ["live behind it.", "are free to use it when you like.", "must get permission to use it.", "can take public transportation to it."], "a": 1},
+{"q": "Which of the following is most delicate?", "o": ["a cobweb", "a chair", "a good book", "a peacock"], "a": 0},
+{"q": "Can someone illuminate me about this article? In this sentence, illuminate means", "o": ["shine a lamp on the page.", "make drawings to go with it.", "make its meaning clear to me.", "make a copy of it."], "a": 2},
+{"q": "If you require a library card, you", "o": ["get one.", "need one.", "stop using one.", "ask questions about one."], "a": 1},
+{"q": "Which of the following is a taunt?", "o": ["\u201cDon't swing if the pitch is low!\u201d", "\u201cYou're out!\u201d", "\u201cYou can't hit the ball to save your life!\u201d", "\u201cRun for home!\u201d"], "a": 2},
+{"q": "It is often difficult, but Ms. Putnam always tolerates her noisy neighbors. What does tolerate mean in this sentence?", "o": ["adores them", "gives them a lecture", "evades them", "puts up with them"], "a": 3},
+{"q": "To provide lunch is to", "o": ["supply it.", "plan it.", "purchase it.", "break it up into parts."], "a": 0},
+{"q": "Malik associates with artists. This means that he", "o": ["thinks of himself as an artist.", "spends time with artists.", "sometimes does business with artists.", "works across the street from some artists."], "a": 1},
+{"q": "We idled in the backyard all afternoon. This means that we", "o": ["took care of small chores.", "relaxed and did nothing.", "repaired a car.", "dug up weeds."], "a": 1},
+{"q": "A delicate situation calls for someone to", "o": ["care for a sick person.", "move brittle objects.", "act immediately.", "act with care and skill."], "a": 3},
+{"q": "Which of the following can employ people?", "o": ["an insult", "a challenge", "a shop", "a television"], "a": 2},
+{"q": "A brilliant idea is", "o": ["reasonable.", "clever.", "foolhardy.", "confusing."], "a": 1},
+{"q": "The couple required a quiet hotel. This means that they", "o": ["demanded a quiet hotel.", "reserved rooms in a quiet hotel.", "stayed in a quiet hotel.", "ran a quiet hotel."], "a": 0},
+{"q": "What is an example of a decade?", "o": ["1800\u20131900", "1950\u20132000", "500 BCE", "1920\u20131930"], "a": 3},
+{"q": "Ben transformed the toy robot into a spacecraft. A SYNONYM for transformed is", "o": ["crashed.", "changed.", "moved.", "fitted."], "a": 1},
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

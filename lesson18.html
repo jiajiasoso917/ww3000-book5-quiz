@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 5 - Lesson 18 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 5 &mdash; Lesson 18 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L18 &nbsp;·&nbsp; Questions: 31 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L18";
+const LESSON_NUM = 18;
+const QUESTIONS = [
+{"q": "Find a SYNONYM for each bold word. She fixed a meager breakfast.", "o": ["edible", "bland", "insufficient", "delicious"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. Ana was animated during the conversation.", "o": ["silent", "thoughtful", "lively", "offended"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. It was a somber occasion for the Ruiz family.", "o": ["sad", "unforgettable", "joyous", "unusual"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. This computer is now obsolete.", "o": ["repaired", "expensive", "portable", "outdated"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. Jacob met the vice president at a subsequent meeting.", "o": ["earlier", "later", "important", "summit"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. She remembered her vow to her brother.", "o": ["unkindness", "promise", "insult", "loan"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. Jules declined the invitation to the ballet.", "o": ["sent", "accepted", "forgot", "refused"], "a": 3},
+{"q": "Find an ANTONYM for each bold word. Gillian's mischief made it difficult to find a babysitter.", "o": ["silence", "carefulness", "helpfulness", "patience"], "a": 2},
+{"q": "Find an ANTONYM for each bold word. Dan convinced his sister to sign up for the football team.", "o": ["ignored", "persuaded", "discouraged", "distracted"], "a": 2},
+{"q": "Find an ANTONYM for each bold word. The trapeze act was sensational.", "o": ["ordinary", "thrilling", "inventive", "makeshift"], "a": 0},
+{"q": "Find an ANTONYM for each bold word. Don't betray Lula's hiding place.", "o": ["hunt", "conceal", "discover", "reveal"], "a": 1},
+{"q": "Find an ANTONYM for each bold word. The road declined just beyond the bridge.", "o": ["curved", "widened", "started", "rose"], "a": 3},
+{"q": "Find an ANTONYM for each bold word. The museum retained a scientist and a curator.", "o": ["showed", "fired", "hired", "used"], "a": 1},
+{"q": "You might have to negotiate your way if you are", "o": ["trying to cross a crowded city street.", "visiting your mother at work.", "waiting in line to see a movie.", "swimming in an empty pool."], "a": 0},
+{"q": "Her health declined when she changed her diet. Declined means", "o": ["went up and down.", "became worse.", "stayed the same.", "improved."], "a": 1},
+{"q": "A mischievous person is", "o": ["hostile to strangers.", "boisterous but tired.", "naughty but playful.", "loud and aggressive."], "a": 2},
+{"q": "The movie is a sensation! All the reviews say,", "o": ["“Don’t waste your time going.”", "“Dress warmly because the theater’s unheated.”", "“The book was better.”", "“It’s the best movie of the year!”"], "a": 3},
+{"q": "Filmmakers use new technology to make ordinary figures seem animated. This means that the figures", "o": ["seem much larger than they are.", "are very colorful.", "move as if they were alive.", "are three-dimensional."], "a": 2},
+{"q": "Lee negotiated with his mother. The results were that", "o": ["he was grounded for a month.", "his grades went down.", "he got a higher allowance in exchange for doing more chores.", "he refused to go to school for a week."], "a": 2},
+{"q": "Mexico retained Baja California. This means that Mexico", "o": ["gave the area to another country.", "sold the area to another country.", "took over the area.", "kept possession of the area."], "a": 3},
+{"q": "The sensational headline announced,", "o": ["“More Rain Due This Week.”", "“Buses Add More Routes.”", "“Noted Author to Speak at Book Shop.”", "“Giant Gorilla Climbs Chicago Skyscraper.”"], "a": 3},
+{"q": "An example of making mischief is", "o": ["forgetting to wear your coat.", "spreading unkind and untrue gossip.", "sharing your notes with a classmate.", "accidentally spilling your chocolate milk."], "a": 1},
+{"q": "The path led from the bright, cheerful meadow into the somber shade of the forest. In this sentence, somber means", "o": ["hot and steamy.", "sweet-smelling.", "dark and gloomy.", "quiet and peaceful."], "a": 2},
+{"q": "Benedict Arnold betrayed his country when he", "o": ["became a soldier in its army.", "fought off the enemy in several important battles.", "became a citizen.", "sold secrets to the enemy."], "a": 3},
+{"q": "A decline in sales is", "o": ["a temporary rise in sales.", "a decrease in sales.", "an increase in sales.", "an expansion of sales."], "a": 1},
+{"q": "Rosie's hilarious story made us", "o": ["admire what she had been through.", "reluctant to speak.", "laugh out loud.", "cry quietly."], "a": 2},
+{"q": "Tyler vowed to change his exercise habits. Vowed means", "o": ["promised.", "refused.", "tried.", "expected."], "a": 0},
+{"q": "What could produce an unpleasant sensation?", "o": ["imagining a hot day", "stepping on a slug while barefoot", "having an argument with your brother", "forgetting to do your homework"], "a": 1},
+{"q": "What could be a likeness of Martin Luther King Jr.?", "o": ["a portrait of Martin Luther King Jr.", "an article about Martin Luther King Jr.", "a friend of Martin Luther King Jr.", "a speech given by Martin Luther King Jr."], "a": 0},
+{"q": "The children got into mischief and", "o": ["were not hungry at lunch time.", "played hide-and-seek for half an hour.", "dressed the dog in the baby's clothes.", "had to take a bath."], "a": 2},
+{"q": "The decline of the Anasazi civilization was thought to be because of problems with the turquoise trade. In this sentence, decline means", "o": ["expansion.", "aggression.", "blooming.", "weakening."], "a": 3},
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 5 - Lesson 6 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 5 &mdash; Lesson 6 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L6 &nbsp;·&nbsp; Questions: 28 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L6";
+const LESSON_NUM = 6;
+const QUESTIONS = [
+{"q": "Find a SYNONYM for each bold word. The alarm roused Mr. Ramirez at 6:00 a.m.", "o": ["woke", "entertained", "annoyed", "surprised"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. \"Don't meddle in other people's business,\" my grandmother said.", "o": ["help", "investigate", "listen", "interfere"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. The actor gave a cry of agony.", "o": ["welcome", "delight", "pain", "fear"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. We braced ourselves for the grim news.", "o": ["joyous", "disturbing", "foolhardy", "interesting"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. The steadfast soldier stayed on watch through the night.", "o": ["sleepy", "loyal", "hungry", "patient"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. I used to loathe lima beans.", "o": ["love", "cultivate", "hate", "preserve"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. The Underground Railroad helped harbor enslaved people escaping from the south.", "o": ["shelter", "pursue", "capture", "return"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. The pony seemed monstrous next to the child.", "o": ["evil", "unreal", "ugly", "huge"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. College costs are escalating.", "o": ["dropping", "rising", "low", "shocking"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. We learned the Chinese character for \"man.\"", "o": ["person", "actor", "word", "symbol"], "a": 3},
+{"q": "Cities with harbors are located", "o": ["along the coast.", "near the capital.", "near major industrial centers.", "near foothills."], "a": 0},
+{"q": "A monstrous idea will probably cause", "o": ["excitement.", "applause.", "shock.", "concern."], "a": 2},
+{"q": "Who might wear a grim expression?", "o": ["a sales clerk making a sale", "a child watching a cartoon", "a person who has walked into a surprise party", "a parent discussing a poor report card"], "a": 3},
+{"q": "When is someone most likely to denounce a friend?", "o": ["when the friend has just walked into the room", "when the friend disagrees about something", "when the friend has secretly played a mean trick", "when the friend wins an award"], "a": 2},
+{"q": "The dancer was catapulted into fame. This means that she", "o": ["became famous almost overnight.", "gradually became famous.", "became famous against her will.", "was soon forgotten."], "a": 0},
+{"q": "Which of the following can illustrate someone's character?", "o": ["preferring oranges to apples", "making shy people feel welcome", "having a portrait painted", "getting a new haircut"], "a": 1},
+{"q": "Changes in the environment can sometimes inflict widespread suffering. What does inflict mean in this sentence?", "o": ["relieve", "explain", "cause", "avoid"], "a": 2},
+{"q": "A meddlesome person is most likely to", "o": ["come up with interesting ideas.", "make other people feel gloomy.", "do things that shock others.", "become involved in someone else's affairs."], "a": 3},
+{"q": "Because of her loathing of pollution, Pia started an environmental club at school. We can tell that", "o": ["Pia does not care very much about the environment.", "Pia hates when people pollute.", "Pia often contributes to pollution.", "Pia does not believe that there is anything we can do about pollution."], "a": 1},
+{"q": "What might someone wish to abolish?", "o": ["community service", "a beautiful silver vase", "drunken driving", "foreign countries"], "a": 2},
+{"q": "Which of the following is most like a catapult?", "o": ["a baseball", "a football helmet", "a slingshot", "a broomstick"], "a": 2},
+{"q": "What are some voters most likely to denounce?", "o": ["the opening of a new library", "a campaign to keep the streets free of litter", "a public service award to a local organization", "a plan to raise local sales taxes"], "a": 3},
+{"q": "Which of the following might someone secretly harbor?", "o": ["a strong desire to travel", "a marble collection", "an ear infection", "a birthday cake"], "a": 0},
+{"q": "A story character is", "o": ["a person in the story.", "the events that take place in the story.", "a review of a story.", "where the story takes place."], "a": 0},
+{"q": "The wait for the jury's decision was agonizing. The wait was", "o": ["extremely short.", "rather pleasant.", "very painful.", "uneventful."], "a": 2},
+{"q": "The fourteenth through sixteenth centuries were grim years for Western Europe. During this time there were", "o": ["many new discoveries.", "no significant occurrences.", "increases in the population rate.", "cruel and unpleasant events."], "a": 3},
+{"q": "The performer roused the unhappy crowd, so they", "o": ["continued to feel sad.", "felt excited.", "threw tomatoes at him.", "had to go home."], "a": 1},
+{"q": "Someone who translates Swahili poems", "o": ["only reads poems written in Swahili.", "teaches Swahili poems in school.", "rewrites Swahili poems in another language.", "does not enjoy poetry."], "a": 2},
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

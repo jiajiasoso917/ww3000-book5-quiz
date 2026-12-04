@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 5 - Final Test 1 (Lessons 1&ndash;20)</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 5 &mdash; Final Test 1 (Lessons 1&ndash;20)</h1>
+<p>Read the passage. Choose the best answer for each sentence or question about a bold word.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Test: F1 &nbsp;·&nbsp; Questions: 12 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div class="passage">
+    <h2>The Tempest</h2>
+    <p>The main <b>character</b> in Shakespeare&rsquo;s play <i>The Tempest</i> is Prospero, who was once the Duke of Milan. With the aid of King Alonso, Prospero&rsquo;s brother <b>overthrew</b> Prospero and made himself Duke. He then sent Prospero and his daughter, Miranda, out to sea in an old boat. Fortunately, Prospero and Miranda found <b>refuge</b> on an island. While Miranda was growing up, Prospero became an <b>accomplished</b> magician and <b>employed</b> spirits to do his bidding.</p>
+    <p>The play begins on a ship during a <b>tempest</b>. On board are Prospero&rsquo;s enemies&mdash;his brother Sebastian and King Alonso&mdash;along with King Alonso&rsquo;s son Ferdinand. When the ship is wrecked, the crew and passengers are all washed ashore.</p>
+    <p>King Alonso fears that his son Ferdinand has <b>perished</b>. However, Ferdinand has landed alone on another part of the island. There Ferdinand <b>encounters</b> Miranda and falls in love with her. Miranda takes Ferdinand to her father.</p>
+    <p>As Alonso and Sebastian search for Ferdinand, they become very hungry. They are frightened by a magical <b>banquet</b> that appears and then disappears. Becoming <b>visible</b> to them, the spirit Ariel tells them that they deserve to be punished for their earlier crimes. They begin to regret what they have done to Prospero and his daughter.</p>
+    <p>The play ends when all of the characters come face to face. Alonso is overjoyed to see his son alive but ashamed that he has discovered what he&rsquo;d done in the past. It is agreed that Ferdinand and Miranda will marry and that all earlier wrongs will be <b>pardoned</b> and made right. Prospero once again becomes Duke of Milan. He <b>vows</b> to give up his magic and he sets his magical spirits free.</p>
+  </div>
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "F1";
+const LESSON_NUM = 111;
+const NO_SHUFFLE = true;
+const NO_SAVE = true;
+const RESULT_LABEL = "Final Test 1";
+const QUESTIONS = [
+{"q": "What does <b>character</b> mean in this passage?", "o": ["a person in a story", "the qualities that make up a person", "a symbol used in printing", "a ridiculous person"], "a": 0},
+{"q": "In this passage, <b>overthrew</b> means", "o": ["threw past the target.", "threw overboard.", "ended someone\u2019s rule.", "rejected a sweetheart."], "a": 2},
+{"q": "When they found <b>refuge</b> on the island, they found", "o": ["shelter from bad weather.", "a safe place to live.", "another runaway.", "spirits living there."], "a": 1},
+{"q": "Prospero was an <b>accomplished</b> magician. A SYNONYM for <b>accomplished</b> is", "o": ["well-known.", "substantial.", "assumed.", "expert."], "a": 3},
+{"q": "In this passage, <b>employed</b> means", "o": ["enslaved.", "brought in.", "paid a wage to.", "used."], "a": 3},
+{"q": "A <b>tempest</b> is", "o": ["a ship that is sinking.", "a riot.", "a wild storm with wind and rain.", "a blizzard."], "a": 2},
+{"q": "Read this sentence from the passage. <i>King Alonso fears that his son Ferdinand has <b>perished</b>.</i> What is an ANTONYM for <b>perished</b>?", "o": ["survived", "drowned", "complied", "despaired"], "a": 0},
+{"q": "Read this sentence from the passage. <i>There Ferdinand <b>encounters</b> Miranda and falls in love with her.</i> What does <b>encounters</b> mean in this passage?", "o": ["introduces himself", "meets unexpectedly", "pledges himself to", "holds a long conversation with"], "a": 1},
+{"q": "Read these words from the passage. <i>. . . a magical <b>banquet</b> that appears and then disappears.</i> What does <b>banquet</b> mean in this passage?", "o": ["a bunch of flowers", "a frightening spirit", "a feast", "a small band of musicians"], "a": 2},
+{"q": "Read this sentence from the passage. <i>Becoming <b>visible</b> to them, the spirit Ariel tells them that they deserve to be punished for their earlier crimes.</i> Before Ariel becomes <b>visible</b> to the men, they", "o": ["argue with him.", "are scared by his monstrous appearance.", "are unable to see him.", "run from him."], "a": 2},
+{"q": "Read these words from the passage. <i>. . . all earlier wrongs will be <b>pardoned</b> . . .</i> In this passage, <b>pardoned</b> means", "o": ["set free from jail.", "set free from slavery.", "punished.", "forgiven."], "a": 3},
+{"q": "Read these words from the passage. <i>He <b>vows</b> to give up his magic . . .</i> What is a SYNONYM for <b>vow</b>?", "o": ["promise", "agree", "refuse", "hesitate"], "a": 0}
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

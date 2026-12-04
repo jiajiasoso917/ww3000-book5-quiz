@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 5 - Final Test 2 (Lessons 1&ndash;20)</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 5 &mdash; Final Test 2 (Lessons 1&ndash;20)</h1>
+<p>Read the passage. Choose the best answer for each sentence or question about a bold word.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Test: F2 &nbsp;·&nbsp; Questions: 12 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div class="passage">
+    <h2>Petrified Forest National Park</h2>
+    <p>In northeastern Arizona, the Petrified Forest National Park includes six forests of &ldquo;stone trees.&rdquo; This is one of the world&rsquo;s largest and most colorful displays of <b>petrified</b> wood. The park covers over 218,533 acres. It consists of six separate &ldquo;forests&rdquo; that took over two hundred million years to form. Long ago, this area was a flood plain where groves of tall trees <b>dominated</b> the land. The giant trees died naturally. Then they <b>toppled</b> and rolled down slight slopes into shallow swamps. There they formed <b>dense</b> logjams. Before the logs could deteriorate, they became waterlogged and sank into the swamps.</p>
+    <p>Flood waters and streams <b>proceeded</b> to flow into the swamps. These waters brought minerals and ashes from nearby volcanic <b>eruptions</b>. About four hundred feet of sandy mud covered the logs. This mud later turned into sandstone and shale.</p>
+    <p>Far below, the logs were undergoing a mysterious <b>transformation</b>. Minerals, mostly quartz, were <b>penetrating</b> the logs. The minerals replaced the cells made of vegetable matter. As the logs petrified, they <b>retained</b> their original shapes.</p>
+    <p>For millions of years the logs were <b>concealed</b> under layers of sandstone. Over time, <b>erosion</b> wore away the soft sandstone but not the hard quartz logs. Today these stone forests draw thousands of visitors a year to this desert area. The visitors are <b>fascinated</b> by the variety of colors of quartz seen there&mdash;red, brown, green, yellow, blue, and purple. If you decide to visit the site, you may hear a park ranger or tour guide refer to the petrified trees as the Rainbow Forest.</p>
+  </div>
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "F2";
+const LESSON_NUM = 112;
+const NO_SHUFFLE = true;
+const NO_SAVE = true;
+const RESULT_LABEL = "Final Test 2";
+const QUESTIONS = [
+{"q": "The logs <b>petrified</b> in the swamp. The logs", "o": ["became frightening to look at.", "turned to stone.", "sank deeper.", "slowly fell apart."], "a": 1},
+{"q": "In this passage, <b>dominated</b> means", "o": ["clouded.", "rose high above.", "had an important position.", "reigned over."], "a": 1},
+{"q": "What does <b>toppled</b> mean in this passage?", "o": ["rotted", "lost their powers", "fell over", "catapulted"], "a": 2},
+{"q": "A <b>dense</b> logjam is", "o": ["tightly packed.", "hard to see through.", "increasing.", "immense."], "a": 0},
+{"q": "What does <b>proceeded</b> mean in this passage?", "o": ["went in front of", "happened before", "were forced", "went on"], "a": 3},
+{"q": "In this passage, <b>eruptions</b> are", "o": ["outbursts of anger.", "bursts of molten rock.", "visible volcanoes.", "poisonous fumes."], "a": 1},
+{"q": "A SYNONYM for <b>transformation</b> is", "o": ["combination.", "movement.", "change.", "excavation."], "a": 2},
+{"q": "What does <b>penetrating</b> mean in this passage?", "o": ["stabbing", "piercing", "investigating", "passing into"], "a": 1},
+{"q": "Read these words from the passage. <i>. . . they <b>retained</b> their original shapes . . .</i> What is an ANTONYM for <b>retained</b>?", "o": ["lost", "kept", "established", "preserved"], "a": 0},
+{"q": "Read this sentence from the passage. <i>For millions of years the logs were <b>concealed</b> under layers of sandstone.</i> In this passage, <b>concealed</b> means", "o": ["weighted down.", "forgotten.", "hidden.", "put away in a safe place."], "a": 2},
+{"q": "According to this passage, what happened during the process of <b>erosion</b>?", "o": ["The trees began turning to stone.", "Wind and rain wore away the soft sandstone.", "The quartz turned into different colors.", "The logs were dug up by park rangers."], "a": 1},
+{"q": "Read these words from the passage. <i>The visitors are <b>fascinated</b> by the variety of colors . . .</i> This means that", "o": ["the visitors feel small in the forest.", "the visitors are illuminated by the forest.", "the visitors are made nostalgic by the forest.", "the forest holds the visitors\u2019 attention and interest."], "a": 3}
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

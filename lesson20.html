@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 5 - Lesson 20 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 5 &mdash; Lesson 20 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L20 &nbsp;·&nbsp; Questions: 31 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L20";
+const LESSON_NUM = 20;
+const QUESTIONS = [
+{"q": "Find a SYNONYM for each bold word. Are you going to comply with the rules of the game?", "o": ["tamper", "argue", "obey", "leave"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. Vincent's distress could be seen on his face.", "o": ["jubilation", "sorrow", "anger", "boredom"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. The strange encounter took place at the bank.", "o": ["meeting", "robbery", "deposit", "discovery"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. The children understood the moral of the fable.", "o": ["plot", "setting", "lesson", "characters"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. His brother ridiculed him for buying the old bicycle.", "o": ["congratulated", "envied", "lectured", "taunted"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. Their conversation left Lola indignant.", "o": ["illuminated", "angry", "anxious", "unchanged"], "a": 1},
+{"q": "Find an ANTONYM for each bold word. Jaime has a compassionate nature.", "o": ["unsympathetic", "compatible", "patient", "meticulous"], "a": 0},
+{"q": "Find an ANTONYM for each bold word. We could see his ample figure in the doorway.", "o": ["short", "reassuring", "skinny", "threatening"], "a": 2},
+{"q": "Find an ANTONYM for each bold word. The performance resumed at 7:30 p.m.", "o": ["continued", "escalated", "deteriorated", "paused"], "a": 3},
+{"q": "Find an ANTONYM for each bold word. The sounds of mirth filled the dance hall.", "o": ["mischief", "weeping", "jubilation", "relief"], "a": 1},
+{"q": "Find an ANTONYM for each bold word. Camping always requires a great deal of exertion.", "o": ["foolhardiness", "carelessness", "knowledge", "relaxation"], "a": 3},
+{"q": "Find an ANTONYM for each bold word. Caring for three dogs became a burden to Mr. Schmidt.", "o": ["problem", "failure", "help", "disaster"], "a": 2},
+{"q": "Because the trunk was cumbersome, I", "o": ["couldn't wait to open it.", "put a new coat of paint on it.", "put it in the kitchen.", "needed help carrying it."], "a": 3},
+{"q": "A jest is", "o": ["an airplane.", "a stream of water.", "an insult.", "a joke."], "a": 3},
+{"q": "Which of the following is a moral issue?", "o": ["deciding what to eat for lunch", "deciding whether to play basketball or handball", "deciding whether to cheat on an exam", "deciding when to go to bed"], "a": 2},
+{"q": "The package Hiroko was carrying was quite a burden. What was most likely to be inside?", "o": ["a bag of carrots", "four large books", "a magazine", "a letter"], "a": 1},
+{"q": "The encounter at Bunker Hill was costly for both sides. Encounter means", "o": ["battle.", "reunion.", "feast.", "mistake."], "a": 0},
+{"q": "Brandon's indignation was caused by", "o": ["finishing his report ahead of time.", "bending over for too long.", "hearing Aaron insult him.", "working in the sun without a shirt."], "a": 2},
+{"q": "After intermission, Sela resumed her place in the back row. This means that", "o": ["she offered it to an elderly woman.", "she moved to an empty seat in the front row.", "she took someone else's seat.", "she sat in the same place she was sitting before."], "a": 3},
+{"q": "How might you react to a ridiculous idea?", "o": ["by discussing it", "by laughing at it", "by supporting it", "by frowning"], "a": 1},
+{"q": "Haley was distressed to learn that", "o": ["there would be an exam tomorrow morning.", "she didn't have to do the dishes.", "she'd been accepted to play in the band.", "her experiment had worked."], "a": 0},
+{"q": "An ample supply of food will", "o": ["run out quickly.", "feed only a few people.", "provide more than enough for everyone.", "be acceptable to vegetarians."], "a": 2},
+{"q": "Compassion for the stray animals caused Larisa to", "o": ["forget about them.", "complain about them.", "joke about them.", "give them shelter."], "a": 3},
+{"q": "Maria was surprised to encounter an elephant on Main Street. This means that", "o": ["Maria did not expect to see an elephant.", "elephants often walk down Main Street.", "the circus was in town.", "Maria saw a poster of an elephant."], "a": 0},
+{"q": "Madison didn't want to exert herself, so she", "o": ["spent the day doing work in the yard.", "taught her cousin to swim.", "repaired the leaky sink.", "took a long nap in the shade."], "a": 3},
+{"q": "Which of the following could be a moral duty?", "o": ["brushing your teeth", "preserving the environment", "doing your homework", "e-mailing your friend"], "a": 1},
+{"q": "Sergio lives on the outskirts of St. Petersburg. Sergio lives", "o": ["in the next town over.", "at the foot of a mountain.", "away from the center of St. Petersburg.", "in the center of St. Petersburg."], "a": 2},
+{"q": "Which would be considered ridicule of an elected official?", "o": ["visiting a statue of him", "making his ideas sound foolish", "debating his ideas", "reciting his speeches at public events"], "a": 1},
+{"q": "To burden a friend with a problem is to", "o": ["work with her to solve it.", "challenge her to solve it.", "add your problem to her problems.", "give her advice."], "a": 2},
+{"q": "The horse encountered a stone wall. Encountered means", "o": ["came to.", "jumped over.", "circled.", "threw itself against."], "a": 0},
+{"q": "Rachel was only jesting when she said she'd paint the house purple. Jesting means", "o": ["thinking aloud.", "planning ahead.", "joking.", "lying down."], "a": 2},
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

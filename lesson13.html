@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 5 - Lesson 13 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 5 &mdash; Lesson 13 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L13 &nbsp;·&nbsp; Questions: 25 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L13";
+const LESSON_NUM = 13;
+const QUESTIONS = [
+{"q": "Which word is a SYNONYM for conceal?", "o": ["hide", "show", "admit", "thicken"], "a": 0},
+{"q": "Which of the following could someone gorge on?", "o": ["a footstool", "a friend", "pancakes", "a movie"], "a": 2},
+{"q": "The noise tapered off as Mr. Cardera came in. What does tapered mean in this sentence?", "o": ["became annoying", "gradually lessened", "stopped immediately", "grew louder"], "a": 1},
+{"q": "A sluggish turtle crossed the road. The turtle", "o": ["moved like a duck.", "moved with a side-to-side motion.", "dragged itself on its belly like a slug.", "moved slowly."], "a": 3},
+{"q": "Felix is an aggressive cat. What is an ANTONYM for aggressive?", "o": ["mean", "timid", "home-loving", "sleepy"], "a": 1},
+{"q": "Lions began to gather around the antelope carcass. In this sentence, what does carcass mean?", "o": ["leader", "den", "young animal", "dead body"], "a": 3},
+{"q": "The restaurant can accommodate large groups. Accommodate means", "o": ["feed.", "provide jobs for.", "have room for.", "attract."], "a": 2},
+{"q": "To bask in someone's praise is to", "o": ["feel warmed by it.", "listen closely to it.", "remember it.", "ask the person to repeat it."], "a": 0},
+{"q": "Smog limits the visibility in Los Angeles. This means that", "o": ["breathing is difficult in Los Angeles.", "the smog makes it hard to see distant objects.", "the smog keeps people indoors sometimes.", "the poor air has limited the growth of the city."], "a": 1},
+{"q": "What can someone do with a taper?", "o": ["seal a package", "record a song", "use it to control the flow of water", "light a room"], "a": 3},
+{"q": "What might make you flail your arms?", "o": ["taking a shower", "being puzzled", "being surrounded by mosquitoes", "being hot"], "a": 2},
+{"q": "What could make a pond ripple?", "o": ["bright sunlight", "a long hot spell", "throwing a pebble into it", "too many plants growing in it"], "a": 2},
+{"q": "Where would a lizard be likely to bask?", "o": ["in the shade of leaves", "on a sunny rock", "under a rock where insects live", "in a gap under a cool rock"], "a": 1},
+{"q": "Where might you be most likely to find a gorge?", "o": ["in a rocky, mountainous area", "on a prairie", "in the ocean", "on a sandy beach"], "a": 0},
+{"q": "Your hosts will accommodate you to the best of their ability. What does accommodate mean in this sentence?", "o": ["ignore you", "ask you to leave", "refer you to a hotel to stay in", "do favors for you"], "a": 3},
+{"q": "Amber is an aggressive chess player. She", "o": ["is a new player.", "is a bad player.", "is a bold player.", "is the best player in the country."], "a": 2},
+{"q": "Something that is barely visible is", "o": ["difficult to hear.", "difficult to smell.", "difficult to understand.", "difficult to see."], "a": 3},
+{"q": "Which of the following protrudes from a door?", "o": ["a hinge", "a peephole", "a doorknob", "a visitor"], "a": 2},
+{"q": "What is an ANTONYM for sluggish?", "o": ["dry", "lively", "attractive", "slow"], "a": 1},
+{"q": "To slither is to move like", "o": ["a rhinoceros.", "a snake.", "a seagull.", "a rabbit."], "a": 1},
+{"q": "Marina had a morsel of cake. Which of the following means the same as a morsel?", "o": ["a small piece", "a large piece", "a regular serving", "an entire cake"], "a": 0},
+{"q": "Mr. Borges is looking for pants that taper. What kind of pants will he be likely to buy?", "o": ["pants that he can wear to the gym", "pants that have a designer label", "pants that are less wide at the ankle than the thigh", "pants that are very wide throughout"], "a": 2},
+{"q": "The insect's leaf-like wings decrease its visibility. This means that it", "o": ["has trouble flying.", "is less tasty to birds.", "is less able to hide itself.", "is hard to spot."], "a": 3},
+{"q": "How do ripples move on a pond?", "o": ["in a spiral, like a tornado", "gently, making shallow waves", "all over, in an unordered fashion", "fiercely, like ocean waves"], "a": 1},
+{"q": "Which of the following animals has a snout?", "o": ["a fish", "an elephant", "a pig", "an eagle"], "a": 2},
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 5 - Lesson 9 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 5 &mdash; Lesson 9 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L9 &nbsp;·&nbsp; Questions: 29 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L9";
+const LESSON_NUM = 9;
+const QUESTIONS = [
+{"q": "Find a SYNONYM for each bold word. My subscription will terminate at the end of the month.", "o": ["begin", "change", "end", "increase"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. Home prices are soaring.", "o": ["decreasing", "rising", "dropping", "changing"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. I have a significant reason for asking you here.", "o": ["secret", "personal", "embarrassing", "important"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. The heroic dog carried the duckling to safety.", "o": ["huge", "weary", "brave", "strong"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. The experiment showed that Dr. Yuan was correct.", "o": ["test", "report", "article", "committee"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. We all saw through Nikki's flimsy excuse.", "o": ["rude", "feeble", "believable", "embarrassing"], "a": 1},
+{"q": "Find an ANTONYM for each bold word. John came up with an absurd plan.", "o": ["detailed", "foolish", "ingenious", "simple"], "a": 2},
+{"q": "Find an ANTONYM for each bold word. Uncle Ike lumbered into the room.", "o": ["stamped", "stomped", "glided", "waddled"], "a": 2},
+{"q": "Find an ANTONYM for each bold word. The spectators left the field.", "o": ["crowd", "players", "fans", "pigeons"], "a": 1},
+{"q": "Find an ANTONYM for each bold word. Gerard's stunt kite was soaring.", "o": ["falling", "sailing", "rising", "bobbing"], "a": 0},
+{"q": "Find an ANTONYM for each bold word. Federico felt dense because he hadn't done his homework.", "o": ["interested", "clever", "bored", "sleepy"], "a": 1},
+{"q": "An unwieldy suitcase is", "o": ["unmarked.", "sturdy.", "satisfactory.", "hard to handle."], "a": 3},
+{"q": "A mimic is someone who", "o": ["is shorter than usual.", "is involved in the government.", "imitates the actions of others.", "is under the age of 21."], "a": 2},
+{"q": "Maya suspended the hammock in the back yard. What does suspended mean in this sentence?", "o": ["wove", "sat on", "broke", "hung"], "a": 3},
+{"q": "Which of the following is a true accomplishment?", "o": ["taking a bath", "trying out for a play", "playing the piano well", "going shopping"], "a": 2},
+{"q": "The rainforest was dense. This means that", "o": ["no one lived in it.", "its trees grew close together.", "it was humid.", "it was being destroyed."], "a": 1},
+{"q": "To experiment with sound waves is to", "o": ["design tests to discover more about sound waves.", "play a musical instrument.", "read about sound waves.", "show sound waves with diagrams."], "a": 0},
+{"q": "When you ascend a flight of stairs, you are", "o": ["going up.", "coming down.", "taking an elevator.", "building a flight of stairs."], "a": 0},
+{"q": "Classes might be suspended because", "o": ["the community voted for longer school days.", "an important state official is visiting.", "a heavy snowfall has closed the roads.", "someone was fooling around in class."], "a": 2},
+{"q": "At the zoo, Bernard mimicked the penguins. This means that he", "o": ["liked the penguins best.", "tried to attract the penguins.", "copied the behavior of the penguins.", "disliked the penguins."], "a": 2},
+{"q": "You can accomplish many things if you", "o": ["are forgetful.", "live in a major city.", "join a committee.", "make a strong effort."], "a": 3},
+{"q": "The school replaced the flimsy tables and chairs in the cafeteria. What does flimsy mean in this sentence?", "o": ["poorly made", "covered with fabric", "pale green", "sturdily built"], "a": 0},
+{"q": "What can lumber be used for?", "o": ["to season dishes", "to paint pictures", "to build houses", "to power lamps"], "a": 2},
+{"q": "A dense fog", "o": ["is difficult to see through.", "causes heavy rain.", "is a light fog.", "causes cold weather."], "a": 0},
+{"q": "Paula was suspended from the lacrosse team. This means that", "o": ["she didn't make the team this year.", "she is off the team for now.", "her teammates dislike her.", "she got a cheer from her teammates."], "a": 1},
+{"q": "Marco experimented with his hair. He", "o": ["went to the same barber.", "put a blue streak in it.", "shampooed it every day.", "complained about it to his friends."], "a": 1},
+{"q": "The roofers made a heroic effort to put on the new roof during the storm. This means that the roofers", "o": ["were seldom on time.", "were fun to watch as they worked.", "failed to get the job done on time.", "worked especially hard to get the job done."], "a": 3},
+{"q": "Brandon mimicked Mr. James. He was sent to the principal's office because", "o": ["he talked back to Mr. James.", "he refused to answer Mr. James.", "he made fun of Mr. James by imitating him.", "he annoyed Mr. James by fooling around."], "a": 2},
+{"q": "Ryan didn't quite appreciate the significance of his graduation. His graduation was", "o": ["a terrible experience to get through.", "a tiresome activity.", "an important day in his life.", "a warning of worse things to come."], "a": 2},
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

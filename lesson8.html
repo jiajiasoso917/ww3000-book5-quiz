@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 5 - Lesson 8 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 5 &mdash; Lesson 8 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L8 &nbsp;·&nbsp; Questions: 29 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L8";
+const LESSON_NUM = 8;
+const QUESTIONS = [
+{"q": "Find a SYNONYM for each bold word. Were you invited to attend the banquet?", "o": ["concert", "meeting", "feast", "performance"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. The three of them pledged to keep the secret forever.", "o": ["agreed", "promised", "decided", "failed"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. I was assigned a difficult task.", "o": ["job", "role", "route", "challenge"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. The kids' request for more games seemed frivolous.", "o": ["reasonable", "confusing", "optimistic", "silly"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. The boat will sail as soon as the cargo is aboard.", "o": ["crew", "passengers", "fuel", "load"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. The olives were harvested last week.", "o": ["canned", "sprayed", "gathered", "shipped"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. What time is the assembly?", "o": ["departure", "meeting", "arrival", "movie"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. The travelers were in a desperate situation.", "o": ["hopeless", "unusual", "fortunate", "unexpected"], "a": 0},
+{"q": "Find an ANTONYM for each bold word. The new Lebanese restaurant is likely to prosper.", "o": ["succeed", "cater", "fail", "grow"], "a": 2},
+{"q": "Find an ANTONYM for each bold word. Mr. Harris decreased his sons' allowances.", "o": ["remembered", "discussed", "delayed", "raised"], "a": 3},
+{"q": "Find an ANTONYM for each bold word. The class assembled in the courtyard after the first bell.", "o": ["shouted", "ran", "scattered", "hurried"], "a": 2},
+{"q": "Find an ANTONYM for each bold word. If you are ever in France, you will see that it is not true that the French are hostile to tourists.", "o": ["cruel", "welcoming", "uninterested", "usual"], "a": 1},
+{"q": "Find an ANTONYM for each bold word. A celebrated author visited our class and talked about her books.", "o": ["unknown", "untalented", "well-liked", "nonfiction"], "a": 0},
+{"q": "Find an ANTONYM for each bold word. Her frivolity made a poor impression on the principal.", "o": ["intelligence", "cleanliness", "seriousness", "promptness"], "a": 2},
+{"q": "Which of the following are edibles?", "o": ["magazines and newspapers", "diamonds and pearls", "computers and typewriters", "apples and pears"], "a": 3},
+{"q": "Which of the following can be used as a cask?", "o": ["a wagon", "a barrel", "a small box", "a coffin"], "a": 1},
+{"q": "What would someone use to hew a tree?", "o": ["a chainsaw", "an ax", "a crane", "a strong rope"], "a": 1},
+{"q": "When it's harvest time, farmers", "o": ["sit down and have lunch.", "have a feast.", "gather crops.", "plant seeds."], "a": 2},
+{"q": "Margot and her father assembled the swing set. What did Margot and her father do to the swing set?", "o": ["They took it apart.", "They put it together.", "They repaired it.", "They built it from scratch."], "a": 1},
+{"q": "Many people celebrate the Chinese New Year in late January or early February. What does celebrate mean in this sentence?", "o": ["forget", "honor", "know about", "do not care about"], "a": 1},
+{"q": "The Pledge of Allegiance is", "o": ["a failure to be faithful.", "a promise to be faithful.", "beginning to be faithful.", "stopping being faithful."], "a": 1},
+{"q": "A prosperous business has", "o": ["many products.", "many workers.", "much success.", "little success."], "a": 2},
+{"q": "If a TV show experiences a decrease in viewers, it means that the show is being watched", "o": ["by fewer people.", "by more people.", "by younger people.", "by older people."], "a": 0},
+{"q": "Alisha was desperate to find her lost dog. How did Alisha feel?", "o": ["satisfied", "joyous", "tired", "despairing"], "a": 3},
+{"q": "An edible mushroom is", "o": ["native to the region.", "safe to eat.", "poisonous.", "rare."], "a": 1},
+{"q": "How might an audience show hostility?", "o": ["by clapping loudly", "by coughing", "by booing", "by falling asleep"], "a": 2},
+{"q": "A good harvest is", "o": ["a well-built machine.", "a large quantity of crops.", "a terrific party.", "an excellent book."], "a": 1},
+{"q": "To hew a tree-trunk canoe is to", "o": ["paddle it quickly.", "paint decorations on it.", "carve it with an ax.", "push it into the water."], "a": 2},
+{"q": "If \"no assembly required\" is written on a box, what does that mean?", "o": ["You will not have to put the contents together.", "You will have to put the contents together.", "The contents do not include batteries.", "The contents are heavy."], "a": 0},
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

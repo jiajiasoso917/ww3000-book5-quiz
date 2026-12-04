@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 5 - Lesson 15 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 5 &mdash; Lesson 15 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L15 &nbsp;·&nbsp; Questions: 31 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L15";
+const LESSON_NUM = 15;
+const QUESTIONS = [
+{"q": "A SYNONYM for immense is", "o": ["strong.", "deep.", "gigantic.", "extinct."], "a": 2},
+{"q": "Jon is a minor. This means that", "o": ["he works in a mine.", "he is not yet an adult.", "he is an army officer.", "he writes music."], "a": 1},
+{"q": "As a tree petrifies, its", "o": ["growth slows down.", "leaves begin to uncurl.", "plant matter is replaced by stone.", "roots grow deeper into the earth."], "a": 2},
+{"q": "Mr. Olsen is prone to sunburns. This means that", "o": ["he gets sunburns only when he lies on his stomach.", "he rarely gets sunburns.", "he is accustomed to sunburns.", "he is likely to get sunburns."], "a": 3},
+{"q": "One SYNONYM for major is", "o": ["accurate.", "important.", "skillful.", "vast."], "a": 1},
+{"q": "The car gave a quick lurch. A lurch is", "o": ["a noise.", "a crash.", "a jerk.", "a shiver."], "a": 2},
+{"q": "Baby Luis toppled Donna's pile of blocks. What did Luis do?", "o": ["He carefully piled the blocks up.", "He helped Donna build the pile.", "He stacked the pile too high.", "He pushed Donna's pile over."], "a": 3},
+{"q": "The director's words were intense. This means that her words", "o": ["showed strong feelings.", "were aggressive.", "were formal.", "filled the room."], "a": 0},
+{"q": "Which of the following is a natural disaster?", "o": ["the summertime", "an earthquake", "a national park", "a breezy day"], "a": 1},
+{"q": "If an audience is sparse, that means that", "o": ["it is reluctant to leave.", "it is completely involved in the play.", "the performers are doing a good job.", "there are many empty seats in the theater."], "a": 3},
+{"q": "You might flee your classroom if", "o": ["there is a fire drill.", "it is the end of the day.", "you need to use the bathroom.", "you are going to lunch."], "a": 0},
+{"q": "Where are you most likely to meet a major?", "o": ["on an army base", "in elementary school", "in a city hall", "on a football field"], "a": 0},
+{"q": "Which of the following statements is a prediction?", "o": ["\"I had a terrible weekend.\"", "\"It's going to rain this weekend.\"", "\"Emile left me behind.\"", "\"I didn't really cause the accident.\""], "a": 1},
+{"q": "A minor problem might be", "o": ["losing your job.", "running out of milk.", "crashing your car.", "breaking your leg."], "a": 1},
+{"q": "An ANTONYM for investigate is", "o": ["search.", "question.", "distract.", "ignore."], "a": 3},
+{"q": "The intensity of the fire made us", "o": ["put more wood on it.", "comment on its size.", "move away from the heat.", "feel chilly."], "a": 2},
+{"q": "Samantha fractured the sculpture she made in art class. Samantha", "o": ["broke the sculpture.", "gave the sculpture as a gift.", "was proud of the sculpture.", "lost the sculpture."], "a": 0},
+{"q": "When the kingdom was toppled, the king and queen", "o": ["became very rich.", "called for a celebration.", "lost all their powers.", "became dictators."], "a": 2},
+{"q": "Yolanda was absolutely petrified by the movie. What kind of movie was Yolanda probably watching?", "o": ["a comedy", "a horror movie", "an action movie", "a foreign movie"], "a": 1},
+{"q": "Someone choosing a major in college might choose", "o": ["her best friend.", "softball.", "mathematics.", "the college her mother went to."], "a": 2},
+{"q": "If you predict a victory for your team, you are", "o": ["worried about your team's chances of winning.", "longing for your team to win.", "guessing that your team will win.", "writing about a winning game."], "a": 2},
+{"q": "Which is the opposite of an urban area?", "o": ["downtown", "a shopping mall", "a harbor", "the countryside"], "a": 3},
+{"q": "What might have a fracture in it?", "o": ["a salad", "a sock", "a cement sidewalk", "a pile of sand"], "a": 2},
+{"q": "Grandfather Rasmussen's hair was sparse. A SYNONYM for sparse is", "o": ["gray.", "thin.", "shaggy.", "tidy."], "a": 1},
+{"q": "Dominic used an intense red in his painting. What kind of color was he using?", "o": ["a pinkish-orange", "a reddish-brown", "a strong, bright red", "a dark, dull red"], "a": 2},
+{"q": "When the ferry lurched forward, I was", "o": ["surprised by its slowness.", "amazed at its speed.", "almost thrown out of my seat.", "worried that we would be late."], "a": 2},
+{"q": "Someone in a prone position is", "o": ["lying facedown.", "absolutely vertical.", "huddled.", "sitting in a chair."], "a": 0},
+{"q": "Neville majored in history. This means that", "o": ["he failed his history tests.", "he did well on his history tests.", "he was not interested in history.", "history was his main subject in college."], "a": 3},
+{"q": "The disastrous voyage ended", "o": ["in a tropical place.", "in a shipwreck.", "with a party on board the ship.", "a day later than was planned."], "a": 1},
+{"q": "The passengers fled the ship when", "o": ["they docked in the harbor.", "the workday ended.", "they hit an iceberg.", "the fishing boats arrived."], "a": 2},
+{"q": "It took immense self-control to be quiet during the ceremony. Immense means", "o": ["a great deal of.", "very little.", "anxious.", "confident."], "a": 0},
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

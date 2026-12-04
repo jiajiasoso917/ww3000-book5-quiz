@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 5 - Lesson 3 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 5 &mdash; Lesson 3 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L3 &nbsp;·&nbsp; Questions: 30 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L3";
+const LESSON_NUM = 3;
+const QUESTIONS = [
+{"q": "Find an ANTONYM for each bold word. “You may be surprised to learn that many of the large dinosaurs were not carnivores,” said Professor Huang.", "o": ["plant-eaters", "mammals", "giants", "swimmers"], "a": 0},
+{"q": "Find an ANTONYM for each bold word. That little dog has a ferocious bark!", "o": ["noisy", "fierce", "mild-mannered", "amusing"], "a": 2},
+{"q": "Find an ANTONYM for each bold word. The statue they are building downtown will be gigantic when it is finished.", "o": ["enormous", "tiny", "bland", "crude"], "a": 1},
+{"q": "Find an ANTONYM for each bold word. Some of Ms. Frankenthaler’s paintings are very obscure.", "o": ["playful", "exciting", "clear", "important"], "a": 2},
+{"q": "Find an ANTONYM for each bold word. Their decision to move to Barcelona was premature.", "o": ["wise", "childish", "sound", "late"], "a": 3},
+{"q": "Find an ANTONYM for each bold word. The organization’s aim is to preserve the Great Barrier Reef.", "o": ["fence", "destroy", "protect", "forget"], "a": 1},
+{"q": "Find an ANTONYM for each bold word. The last kitten in the litter was puny but playful.", "o": ["large", "quiet", "ugly", "cranky"], "a": 0},
+{"q": "Find an ANTONYM for each bold word. Field mice are the prey of owls and other large birds.", "o": ["followers", "relatives", "hunters", "pests"], "a": 2},
+{"q": "Find an ANTONYM for each bold word. The extra credit assignment was optional, but Malik chose to do it anyway.", "o": ["required", "exciting", "simple", "difficult"], "a": 0},
+{"q": "Find an ANTONYM for each bold word. Visitors to Hawaii can tour extinct volcanoes.", "o": ["uninteresting", "dangerous", "unattractive", "live"], "a": 3},
+{"q": "Which of the following is one of Mr. O’Brien’s ancestors?", "o": ["his sister", "his cousin", "his great-grandmother", "his great-grandson"], "a": 2},
+{"q": "To comprehend a poem is to", "o": ["write it.", "understand it.", "discuss it thoroughly.", "recite it."], "a": 1},
+{"q": "A few were injured, but every passenger survived the accident. This means that", "o": ["everyone was surprised by the accident.", "no one was killed.", "many people were at fault.", "everyone was seriously hurt."], "a": 1},
+{"q": "The man in front of me in the movie theater obscured the screen. This means that the man", "o": ["made it difficult for me to see the movie.", "ran the theater’s projector.", "sat in the very first row.", "complained that the movie was out of focus."], "a": 0},
+{"q": "George and I salsa danced for the duration of the party. This means that we", "o": ["gave dancing lessons to the guests at the party.", "performed for the guests at the party.", "danced only at the beginning of the party.", "danced from the beginning to the end of the party."], "a": 3},
+{"q": "Dodo birds and woolly mammoths are extinct. This means that these animals", "o": ["are amusing to look at.", "are hard to find.", "no longer exist.", "are related to one another."], "a": 2},
+{"q": "The main purpose of a comprehension exam is to test", "o": ["your ability to write.", "your ability to multiply and divide.", "your ability to understand something.", "your ability to speak another language."], "a": 2},
+{"q": "It is unfair for advertisers of car alarm systems to prey upon people’s fears. It is unfair for advertisers to", "o": ["break into people’s cars.", "trick people into buying car alarm systems.", "talk people into entering the advertising business.", "give car alarm systems away for free."], "a": 1},
+{"q": "In the fog, the road signs were obscure. This means that the signs were", "o": ["hard to read.", "too bright.", "wet and slippery.", "too far apart."], "a": 0},
+{"q": "What is someone most likely to think about the survivor of a plane crash?", "o": ["He is a great pilot.", "His family must miss him.", "He is lucky to be alive.", "His book is very interesting."], "a": 2},
+{"q": "One way to preserve strawberries is to", "o": ["eat them.", "make them into jam.", "throw them away.", "pick them yourself."], "a": 1},
+{"q": "My sugar cookies seemed like a puny contribution to the bake sale, but they helped earn over fifteen dollars. What does puny mean in this sentence?", "o": ["moist and delicious", "very generous", "very small", "completely tasteless"], "a": 2},
+{"q": "It is easy to become prey to dishonest people on the Internet. In this sentence, prey means", "o": ["useful.", "useless.", "angry.", "victim."], "a": 3},
+{"q": "Which of the following would a carnivorous animal prefer to eat?", "o": ["grass", "leaves and branches", "wild fruit", "meat"], "a": 3},
+{"q": "The field guide said, “Today’s turtles are actually very similar to their ancestors.” What did she mean?", "o": ["Turtles are like other creatures that live both on land and in the water.", "Turtles are like other animals that share their environment.", "Turtles have not changed much in a very long time.", "Turtles blend into the features of their environment."], "a": 2},
+{"q": "To be given an option is to be", "o": ["told to do a certain thing.", "allowed to make a choice.", "given a punishment.", "told what someone else thinks or feels."], "a": 1},
+{"q": "Birds prey upon insects and spiders. This means that birds", "o": ["hunt and eat insects and spiders.", "depend on insects and spiders for help.", "use insects and spiders in many ways.", "protect insects and spiders."], "a": 0},
+{"q": "Tomás hoped that his rosebushes would survive the harsh winter. He wanted his rosebushes to", "o": ["get smaller throughout the winter.", "lose their thorns throughout the winter.", "remain alive throughout the winter.", "attract bees throughout the winter."], "a": 2},
+{"q": "No one in town was quite prepared for the ferocity of the tornado. Which of the following is probably true about the tornado?", "o": ["It passed very quickly.", "It did not affect the town.", "It created a lot of damage.", "It was predicted far in advance."], "a": 2},
+{"q": "Though no one believed him, it was evident to Galileo that Earth was round. What does evident mean in this sentence?", "o": ["hard to prove", "likely to be untrue", "humorous", "obvious"], "a": 3},
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

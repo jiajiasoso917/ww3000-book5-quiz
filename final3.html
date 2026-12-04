@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 5 - Final Test 3 (Lessons 1&ndash;20)</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 5 &mdash; Final Test 3 (Lessons 1&ndash;20)</h1>
+<p>Read the passage. Choose the best answer for each sentence or question about a bold word.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Test: F3 &nbsp;·&nbsp; Questions: 12 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div class="passage">
+    <h2>The Remarkable Nellie Bly</h2>
+    <p>Elizabeth Cochran was born into a large <b>prosperous</b> family in 1864. However, her father died when she was six, and the family fortunes declined. At fifteen, she started teachers&rsquo; college but had to drop out for lack of money. It seemed unjust that her poorly educated brothers landed jobs as clerks but jobs for women were mostly <b>restricted</b> to work as servants and factory hands.</p>
+    <p>For five years she helped her mother run a boarding house. One day she read an upsetting article in the <i>Pittsburgh Dispatch</i>. It was written by a man who looked at the past with a great deal of <b>nostalgia</b>. He stated that women belonged in the home and that it was <b>monstrous</b> for a woman to try to make a living outside of it. Elizabeth was so <b>indignant</b> that she wrote a long letter to the editor pointing out that many women had no choice but to work for a living. Impressed by her spirit, the editor asked her to see him.</p>
+    <p>He offered her a job, and she took the pen name Nellie Bly. At first, she was able to write the stories that she wanted. She tried to bring <b>moral</b> issues&mdash;poverty, child labor, and the poor treatment of factory girls&mdash;to the public&rsquo;s attention. When she was asked to work on the women&rsquo;s pages, she went to Mexico instead and sent back stories that reflected her <b>aggressive</b> attitude toward getting news.</p>
+    <p>Back home, she went to see the editor of the <i>New York World</i>. She proposed a story to him: she would <b>investigate</b> conditions in an institution for mad people&mdash;from the inside. She <b>assumed</b> madness and was easily admitted to an institution. After several days, she tried to <b>convince</b> the doctors that she was sane, but they refused to believe her. Once the newspaper&rsquo;s lawyer got her released, she wrote a shocking story about the staff&rsquo;s cruelty.</p>
+    <p>All her life, Nellie continued to do things and write stories that amazed the public. She was among the most <b>brilliant</b> and well-known newspaper writers of her time. She died in 1922, on the same day that one of her closest friends died&mdash;the man who had written the same <b>exasperating</b> article about women belonging in the home.</p>
+  </div>
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "F3";
+const LESSON_NUM = 113;
+const NO_SHUFFLE = true;
+const NO_SAVE = true;
+const RESULT_LABEL = "Final Test 3";
+const QUESTIONS = [
+{"q": "What does <b>prosperous</b> mean in this passage?", "o": ["respected", "wealthy", "well-known", "celebrated"], "a": 1},
+{"q": "A SYNONYM for <b>restricted</b> is", "o": ["given.", "reserved.", "limited.", "dedicated."], "a": 2},
+{"q": "<b>Nostalgia</b> is the feeling that", "o": ["the past was a better time.", "the past is better forgotten.", "the world is always getting better.", "women should be homemakers."], "a": 0},
+{"q": "In this passage, <b>monstrous</b> means", "o": ["huge.", "shocking.", "deformed.", "frightening."], "a": 1},
+{"q": "What does <b>indignant</b> mean?", "o": ["angry about something unfair", "cold and indifferent", "better informed", "miserable"], "a": 0},
+{"q": "Nellie Bly addressed <b>moral</b> issues in her newspaper articles. These articles had to do with", "o": ["recipes and cooking.", "her family.", "questions of right and wrong.", "secrets and gossip."], "a": 2},
+{"q": "Nellie Bly was an <b>aggressive</b> reporter. In this passage, <b>aggressive</b> means", "o": ["fierce.", "bold.", "beginning.", "uneducated."], "a": 1},
+{"q": "To <b>investigate</b> conditions is to", "o": ["look into them closely.", "wish they were better.", "do nothing about them.", "make improvements to them."], "a": 0},
+{"q": "How did Nellie Bly <b>assume</b> madness?", "o": ["She understood madness.", "She took madness for granted.", "She pretended to be mad.", "She pretended to be a doctor."], "a": 2},
+{"q": "A SYNONYM for <b>convince</b> is", "o": ["propose.", "persuade.", "alert.", "proclaim."], "a": 1},
+{"q": "In this passage, <b>brilliant</b> means", "o": ["shining.", "heroic.", "underappreciated.", "clever."], "a": 3},
+{"q": "The <b>exasperating</b> article in this passage caused Nellie Bly to feel", "o": ["annoyed.", "hilarious.", "ridiculous.", "foolhardy."], "a": 0}
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

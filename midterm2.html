@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 5 - Midterm Test 2 (Lessons 1&ndash;10)</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 5 &mdash; Midterm Test 2 (Lessons 1&ndash;10)</h1>
+<p>Read the passage. Choose the best answer for each sentence or question about a bold word.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Test: M2 &nbsp;·&nbsp; Questions: 12 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div class="passage">
+    <h2>The Donner Party</h2>
+    <p>Though the pioneer times were an exciting era in American history, not all pioneer tales are success stories. In 1846, a wagon train of farm families led by George Donner left Illinois. Their <b>destination</b> was California&mdash;two thousand miles away. When they arrived in Utah, members of the group talked the others into using a shortcut. The <b>route</b> was supposed to be shorter and easier for the pioneers, but the land was unfamiliar to them and they wasted valuable time trying to find their way. Their wagons reached the Sierras just as heavy winter snows were due.</p>
+    <p>When the Donner party was deep in the mountains, a severe winter storm trapped them. They made camp where they were, moving into one deserted cabin and building several <b>makeshift</b> ones. Unfortunately, the winter was unusually <b>harsh</b> and their attempts to continue on were unsuccessful.</p>
+    <p>They soon <b>consumed</b> all the food that they had <b>available</b>, and they were unable to find much game or <b>edible</b> plants in the frozen mountains. They used extreme measures to stay alive. The party ate a thick soup made from the hides of their dead cattle.</p>
+    <p>After two <b>grim</b> months in the mountains, all were starving and feeling <b>desperate</b>. Fifteen people volunteered to go on snowshoes to California and get help. Of all those in the camp, they were the strongest. Many of their <b>companions</b> had died or were very ill. Eight members of this <b>heroic</b> band died along the way. When the remaining seven reached California, it was a month before rescue teams could reach the stranded party. Of the seventy-eight people who had been trapped in the mountains, only forty-five <b>survived</b>. Twelve-year-old Virginia Reed was one of them. When asked about her experience in the mountains, she gave this advice: &ldquo;Never take no cut-offs and hurry along as fast as you can.&rdquo;</p>
+  </div>
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "M2";
+const LESSON_NUM = 102;
+const NO_SHUFFLE = true;
+const NO_SAVE = true;
+const RESULT_LABEL = "Midterm Test 2";
+const QUESTIONS = [
+{"q": "According to this passage, what is a <b>destination</b>?", "o": ["a path to follow", "someone's home country", "someone's starting place", "the place to which someone is going"], "a": 3},
+{"q": "In this passage, <b>route</b> means", "o": ["the guide of a wagon train.", "the end of the wagon train.", "a course that one follows to get somewhere.", "a superhighway."], "a": 2},
+{"q": "A <b>makeshift</b> cabin is", "o": ["a cabin made out of stone.", "a mountain home.", "a place for hunters to stay.", "a temporary place to live."], "a": 3},
+{"q": "A <b>harsh</b> winter is likely to be", "o": ["milder than usual.", "very cold with many blizzards.", "longer than usual.", "sometimes sunny and sometimes snowy."], "a": 1},
+{"q": "In this passage, what does <b>consumed</b> mean?", "o": ["destroyed", "spent", "ate", "cooked"], "a": 2},
+{"q": "What does <b>available</b> mean in this passage?", "o": ["paid for", "carried along", "used up", "ready to use"], "a": 3},
+{"q": "<b>Edible</b> plants", "o": ["can be eaten.", "grow in the winter.", "are found in mountains.", "are easy to spot."], "a": 0},
+{"q": "The party was trapped for two <b>grim</b> months. You can tell that those months must have been", "o": ["difficult and painful.", "between September and February.", "in the middle of winter.", "longer than usual."], "a": 0},
+{"q": "Which of these words is the best SYNONYM for <b>desperate</b>?", "o": ["angry", "trapped", "hopeless", "weak"], "a": 2},
+{"q": "A <b>companion</b> is", "o": ["someone who has to be cared for.", "someone you spend time with.", "a person whom you do not trust.", "a person in a dangerous situation."], "a": 1},
+{"q": "Which is a SYNONYM for <b>heroic</b>?", "o": ["courageous", "foolhardy", "famous", "loyal"], "a": 0},
+{"q": "Only forty-five people <b>survived</b>. What does <b>survived</b> mean in this passage?", "o": ["were still able to walk", "remained alive", "decided to continue", "perished"], "a": 1}
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

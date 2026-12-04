@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 5 - Lesson 5 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 5 &mdash; Lesson 5 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L5 &nbsp;·&nbsp; Questions: 29 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L5";
+const LESSON_NUM = 5;
+const QUESTIONS = [
+{"q": "Find an ANTONYM for each bold word. The architect used many vertical lines in her design.", "o": ["straight", "squiggly", "horizontal", "few"], "a": 2},
+{"q": "Find an ANTONYM for each bold word. A famous author once said that optimism is the “belief that everything is beautiful, including what is ugly.”", "o": ["hope", "despair", "intelligence", "stupidity"], "a": 1},
+{"q": "Find an ANTONYM for each bold word. The chess match lasted five hours, but he finally conquered his opponent.", "o": ["challenged", "praised", "divided", "surrendered"], "a": 3},
+{"q": "Find an ANTONYM for each bold word. Marta challenged her father’s decision.", "o": ["forgot", "defended", "altered", "argued"], "a": 1},
+{"q": "Find an ANTONYM for each bold word. His actions were foolhardy.", "o": ["weak", "silly", "wise", "honest"], "a": 2},
+{"q": "Find an ANTONYM for each bold word. We made a makeshift fishing pole out of a yardstick and string.", "o": ["broken", "ugly", "large", "permanent"], "a": 3},
+{"q": "Find an ANTONYM for each bold word. We had met them on a previous occasion.", "o": ["ordinary", "later", "happy", "rare"], "a": 1},
+{"q": "Find an ANTONYM for each bold word. The mayor thwarted their efforts to build a skateboard park.", "o": ["blocked", "criticized", "aided", "praised"], "a": 2},
+{"q": "Find an ANTONYM for each bold word. The hiker rested on the summit of the mountain.", "o": ["bottom", "ledge", "trail", "back"], "a": 0},
+{"q": "Flowers grew out of a crevice in the rock. What is another word for crevice in this sentence?", "o": ["canyon", "waterfall", "crack", "brook"], "a": 2},
+{"q": "Kai was given a new newspaper route. This means that she", "o": ["got a new bicycle to ride on.", "began writing articles for the newspaper.", "had to deliver a different newspaper.", "delivered papers to a different area."], "a": 3},
+{"q": "Amber tied a lure to her line. Lures are artificial", "o": ["colors.", "fish.", "bait.", "flowers."], "a": 2},
+{"q": "What happens during a blizzard?", "o": ["Buildings and bridges collapse.", "Strong winds blow and snow falls heavily.", "Dust covers everything.", "Rivers rise and flood a town."], "a": 1},
+{"q": "An avalanche of mail poured into the radio station. This means that", "o": ["the station received a great number of letters.", "the station received only letters of complaint.", "the station received small batches of letters.", "letters poured in through the station’s windows."], "a": 0},
+{"q": "The hare challenged the tortoise to a race. The hare", "o": ["invited the tortoise to watch a race with him.", "invited the tortoise to race against him.", "carried the tortoise to the race grounds.", "did not want to race the tortoise."], "a": 1},
+{"q": "The Spanish conquest of Mexico refers to", "o": ["when the Spanish discovered Mexico.", "when the Spanish explored Mexico.", "when the Spanish defeated and took over Mexico.", "when the Spanish desired to claim Mexico."], "a": 2},
+{"q": "The family’s cabin was a makeshift because", "o": ["lumber had arrived from the East.", "they were skilled carpenters.", "they planned to build a permanent cabin later.", "there were too many people living in it."], "a": 2},
+{"q": "An optimist believes that", "o": ["whatever happens is a matter of luck.", "what’s good for business is good for everyone.", "you should have your eyes examined regularly.", "good things are likely to happen."], "a": 3},
+{"q": "The summit was attended by", "o": ["a group of swimmers.", "the leaders of several Asian countries.", "representatives from six high schools.", "sixty students."], "a": 1},
+{"q": "A terse remark is", "o": ["short.", "funny.", "rude.", "important."], "a": 0},
+{"q": "Which of the following could be a challenge?", "o": ["a glass of ice water", "a button-down shirt", "a postage stamp", "a crossword puzzle"], "a": 3},
+{"q": "We could not resist the lure of free concert tickets. The free tickets were", "o": ["phony.", "for terrible seats.", "not really free.", "tempting."], "a": 3},
+{"q": "To conquer a bad habit is to", "o": ["overcome it.", "hate it.", "repeat it.", "develop it."], "a": 0},
+{"q": "Something that challenges you", "o": ["makes you tired.", "requires effort.", "makes you irritated.", "requires a lot of money."], "a": 1},
+{"q": "Will was optimistic about the weather. He said,", "o": ["“I think it will be a beautiful day.”", "“We’re going to have a nasty blizzard.”", "“The rain might spoil our picnic.”", "“I haven’t heard the weather report yet.”"], "a": 0},
+{"q": "I don’t always take the same route to the beach. Sometimes I", "o": ["wear a different swimsuit.", "take the bus.", "take a different path.", "go with a different group of friends."], "a": 2},
+{"q": "The store manager hopes the clearance sale will lure shoppers. The manager wants shoppers to", "o": ["pay more for what they buy.", "stay away from the store.", "save money.", "come to the store."], "a": 3},
+{"q": "Which of the following regions is most likely to experience an avalanche?", "o": ["The Gobi Desert", "The Rocky Mountains", "Lake Victoria", "The Mississippi River Basin"], "a": 1},
+{"q": "Ryan was invited to participate in the diving competition, and he accepted the challenge. What did Ryan do?", "o": ["He entered the competition.", "He won first prize in the competition.", "He decided to wait until next year’s competition.", "He was a judge for the competition."], "a": 0},
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

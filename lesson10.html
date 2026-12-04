@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 5 - Lesson 10 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 5 &mdash; Lesson 10 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L10 &nbsp;·&nbsp; Questions: 31 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L10";
+const LESSON_NUM = 10;
+const QUESTIONS = [
+{"q": "Find a SYNONYM for each bold word. Harold had a yearning for a pet.", "o": ["dislike", "longing", "location", "puppy"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. Mr. Lombardo thinks that this brand of peanut butter is superior.", "o": ["fine", "chunky", "worst", "best"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. We are reluctant to make the long trip.", "o": ["eager", "prepared", "unwilling", "anxious"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. Photography is one of Joab's pursuits.", "o": ["skills", "classes", "hobbies", "dislikes"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. Heather will donate a hundred dollars to the organization.", "o": ["give", "request", "repay", "lend"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. David gave his teacher an evasive answer.", "o": ["prompt", "careful", "incorrect", "indirect"], "a": 3},
+{"q": "Find an ANTONYM for each bold word. After twenty-seven years, Nelson Mandela was finally liberated from prison.", "o": ["interviewed", "arrested", "hired", "freed"], "a": 1},
+{"q": "Find an ANTONYM for each bold word. The twins have numerous interests.", "o": ["few", "celebrated", "usual", "boring"], "a": 0},
+{"q": "Find an ANTONYM for each bold word. The Emancipation Proclamation released enslaved people from bondage.", "o": ["kindness", "freedom", "concern", "home"], "a": 1},
+{"q": "Find an ANTONYM for each bold word. Park rules prohibit dogs.", "o": ["mention", "forbid", "allow", "ignore"], "a": 2},
+{"q": "Someone who is your superior is", "o": ["smarter than you are.", "unpleasant to you.", "someone who teases you.", "higher in rank than you are."], "a": 3},
+{"q": "To pursue an interest is to", "o": ["give time and energy to it.", "give it up.", "ask questions about it.", "talk about it often."], "a": 0},
+{"q": "How could a cat evade a dog?", "o": ["by climbing a tree", "by hissing at the dog", "by scratching the dog's nose", "by becoming friends with the dog"], "a": 0},
+{"q": "Someone who establishes an organization is", "o": ["a frequent visitor to the organization.", "the person who creates the organization.", "a worker for the organization.", "someone who respects the organization."], "a": 1},
+{"q": "What could be a community occasion?", "o": ["litter on the streets", "a small population", "an Independence Day parade", "an after-school club"], "a": 2},
+{"q": "If you were in a debate, who would the opposition be?", "o": ["your teammates", "the audience", "the judges", "the other debate team"], "a": 3},
+{"q": "If tickets for a play are available, then", "o": ["they are very expensive.", "they are sold out.", "they are easy to get.", "you can no longer buy them."], "a": 2},
+{"q": "He evaded the question. What does evaded mean in this sentence?", "o": ["answered", "avoided", "resented", "asked"], "a": 1},
+{"q": "When you feel reluctance to go someplace, you", "o": ["can't wait to go.", "don't really want to go.", "feel lucky to have been invited.", "feel homesick."], "a": 1},
+{"q": "Which of the following is a good example of an establishment?", "o": ["a street sign.", "a picnic table.", "a restroom.", "a hotel."], "a": 3},
+{"q": "What is the purpose of a pursuit?", "o": ["to capture someone or something", "to check your account", "to summarize information", "to state a position"], "a": 0},
+{"q": "In the army, a general is superior to a captain. This means that", "o": ["a captain ranks higher than a general.", "a general ranks higher than a captain.", "a general is equal to a captain.", "a general is an advisor to a captain."], "a": 1},
+{"q": "The committee established that errors had been made in the lab. What does established mean?", "o": ["found to be true", "charged wrongfully", "complained", "denied"], "a": 0},
+{"q": "You and I have spoken on several occasions. We have spoken", "o": ["on several committees.", "on several topics.", "several times.", "at several presidential elections."], "a": 2},
+{"q": "An example of a donation is", "o": ["a check for $50.", "a request for funds.", "a charity.", "a report on finances."], "a": 0},
+{"q": "To yearn is to", "o": ["groan about something.", "long for something.", "plan something.", "struggle to get something."], "a": 1},
+{"q": "To oppose something is to", "o": ["study it carefully.", "act against it.", "prohibit it.", "support it."], "a": 1},
+{"q": "What might a cat pursue?", "o": ["a dog", "cat food", "a long nap", "a mouse"], "a": 3},
+{"q": "To have occasional headaches is to have", "o": ["painful headaches.", "mild headaches.", "headaches every once in a while.", "frequent headaches."], "a": 2},
+{"q": "If the doctor reassures you about your illness, you will probably", "o": ["begin to worry about it.", "give up hope.", "feel less worried about it.", "go straight to the hospital."], "a": 2},
+{"q": "During the storm, passengers asked the flight attendant for reassurance. They wanted him to", "o": ["give them their money back.", "bring them food and beverages.", "tell them that they would be safe.", "update them on their likely time of arrival."], "a": 2},
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 5 - Lesson 17 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 5 &mdash; Lesson 17 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L17 &nbsp;·&nbsp; Questions: 26 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L17";
+const LESSON_NUM = 17;
+const QUESTIONS = [
+{"q": "Find a SYNONYM for each bold word. Antonio has a fertile mind.", "o": ["quick", "inventive", "restless", "forgetful"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. Will Kevin revert to his old habits?", "o": ["return", "mention", "change", "regret"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. Much of the tundra is barren land.", "o": ["rocky", "icy", "bare", "broad"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. Westward expansion finally reached the Pacific coast.", "o": ["transportation", "exploration", "trail-building", "growth"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. The leaves withered on the grape vine.", "o": ["uncurled", "sprouted", "dried", "trembled"], "a": 2},
+{"q": "Find an ANTONYM for each bold word. Near-sightedness is a very common affliction.", "o": ["problem", "trait", "responsibility", "benefit"], "a": 3},
+{"q": "Find an ANTONYM for each bold word. The museum was showing an exhibit on primitive art.", "o": ["old-fashioned", "modern", "ugly", "unexciting"], "a": 1},
+{"q": "Find an ANTONYM for each bold word. Heavy rains eroded the adobe walls.", "o": ["stained", "beat", "painted", "repaired"], "a": 3},
+{"q": "Find an ANTONYM for each bold word. Heat expands the air in a hot-air balloon.", "o": ["explodes", "enlarges", "darkens", "shrinks"], "a": 3},
+{"q": "Find an ANTONYM for each bold word. The family survived many years of famine.", "o": ["rioting", "toil", "plenty", "ease"], "a": 2},
+{"q": "Choose the best way to complete each sentence or answer each question. Lee's parents were refugees from Bosnia. His parents", "o": ["were soldiers in their country.", "were farmers in their country.", "left their country seeking protection.", "were on vacation from their country."], "a": 2},
+{"q": "Choose the best way to complete each sentence or answer each question. Advin's parents found refuge in Canada. Refuge means", "o": ["other relatives.", "well-paying jobs.", "a protected place to live.", "rejection."], "a": 2},
+{"q": "Choose the best way to complete each sentence or answer each question. Which of the following can be pastured?", "o": ["pencils", "goats", "milk", "walls"], "a": 1},
+{"q": "Choose the best way to complete each sentence or answer each question. Which of these places is probably the least fertile?", "o": ["a farm", "a meadow", "a desert", "a garden"], "a": 2},
+{"q": "Choose the best way to complete each sentence or answer each question. In oases, you will find", "o": ["shopping malls.", "wells or springs.", "mountains.", "gorges."], "a": 1},
+{"q": "Choose the best way to complete each sentence or answer each question. The old emperor was afflicted with", "o": ["a treasure house full of gold.", "his favorite sister.", "two selfish daughters.", "a vast kingdom."], "a": 2},
+{"q": "Choose the best way to complete each sentence or answer each question. What happens during a drought?", "o": ["Rivers dry up.", "Hurricanes come in from the sea.", "People take vacations.", "Young men become soldiers."], "a": 0},
+{"q": "Choose the best way to complete each sentence or answer each question. What is an effect of erosion?", "o": ["The land wears away.", "Skyscrapers are built.", "Trade between nations increases.", "Temperatures throughout the world increase."], "a": 0},
+{"q": "Choose the best way to complete each sentence or answer each question. The pasture was teeming with", "o": ["four cows.", "hundreds of field mice.", "two loud roosters.", "an old apple tree."], "a": 1},
+{"q": "Choose the best way to complete each sentence or answer each question. What can fruit salad consist of?", "o": ["dessert", "someone's only snack", "bananas, cherries, and peaches", "whipped cream"], "a": 2},
+{"q": "Choose the best way to complete each sentence or answer each question. A fertile hamster is one that", "o": ["can produce offspring.", "is afraid of people.", "eats a lot of food.", "has not been tamed."], "a": 0},
+{"q": "Choose the best way to complete each sentence or answer each question. Which is another word for a pasture?", "o": ["river", "farm", "meadow", "fruit"], "a": 2},
+{"q": "Choose the best way to complete each sentence or answer each question. The teacher told Jasmine to expand upon her idea. What should Jasmine do?", "o": ["debate her idea with someone else", "give more information about her idea", "write a story about her idea", "forget about her idea"], "a": 1},
+{"q": "Choose the best way to complete each sentence or answer each question. A good refuge from the sun and heat is", "o": ["a playground.", "the backyard.", "a cool library.", "the beach."], "a": 2},
+{"q": "Choose the best way to complete each sentence or answer each question. The area outside of an oasis is", "o": ["thickly settled.", "farm land.", "tropical.", "dry."], "a": 3},
+{"q": "Choose the best way to complete each sentence or answer each question. Dad and Henri built a very primitive tree house. In this sentence, primitive means", "o": ["small.", "old.", "crude.", "ancient."], "a": 2},
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

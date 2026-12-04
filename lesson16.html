@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 5 - Lesson 16 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 5 &mdash; Lesson 16 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L16 &nbsp;·&nbsp; Questions: 31 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L16";
+const LESSON_NUM = 16;
+const QUESTIONS = [
+{"q": "Find a SYNONYM for each bold word. The shortage of bread caused public riots.", "o": ["hunger", "disorder", "despair", "complaints"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. War was proclaimed in 1941.", "o": ["abolished", "conquered", "announced", "ended"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. Erik pardoned his sister for her lateness.", "o": ["nagged", "blamed", "lectured", "forgave"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. All our kin will be at the picnic.", "o": ["relatives", "friends", "neighbors", "community"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. The movers hoisted the piano to the second floor.", "o": ["pushed", "lowered", "dropped", "lifted"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. Justin dominated every conversation.", "o": ["whined", "surrendered", "shouted", "controlled"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. Dermott intercepted his sister's letter.", "o": ["read", "seized", "translated", "preserved"], "a": 1},
+{"q": "Find an ANTONYM for each bold word. Ms. Yee is the former board president.", "o": ["present", "correct", "previous", "elected"], "a": 0},
+{"q": "Find an ANTONYM for each bold word. Stacia's remarks provoked her brother.", "o": ["annoyed", "calmed", "exasperated", "forgave"], "a": 1},
+{"q": "Find an ANTONYM for each bold word. William assumes that Kayla will help him with his homework.", "o": ["doubts", "promises", "understands", "establishes"], "a": 0},
+{"q": "Find an ANTONYM for each bold word. Of trains and airplanes, I prefer riding in the former.", "o": ["faster", "slower", "first", "last"], "a": 3},
+{"q": "Which of the following reigns?", "o": ["a horse", "a president", "a queen", "dark clouds"], "a": 2},
+{"q": "A dragon was the guardian of the cave. The dragon", "o": ["protected the cave.", "lived in the cave.", "took care of its baby dragons in the cave.", "never left the cave for any reason."], "a": 0},
+{"q": "Fiona received a pardon from the president even though", "o": ["she was employed by the government.", "she had no prior offenses.", "she was innocent.", "she was guilty."], "a": 3},
+{"q": "Jackson Pollock's paintings are a riot of color and shapes. His paintings are probably", "o": ["very small.", "very orderly and precise.", "blank or sparse.", "seemingly wild and disordered."], "a": 3},
+{"q": "At the awards ceremony, the boys assumed the manners of fine gentlemen. This means that they", "o": ["observed the manners of fine gentlemen.", "jeered at the manners of fine gentlemen.", "were actually fine gentlemen.", "pretended they were fine gentlemen."], "a": 3},
+{"q": "Ty's next of kin is most likely to be", "o": ["his best friend.", "his school principal.", "his parent.", "his stepbrother."], "a": 2},
+{"q": "A guardian is someone who", "o": ["patrols a shopping mall.", "legally acts as a parent.", "works in a jail.", "looks after someone's estate."], "a": 1},
+{"q": "A hoist is used to", "o": ["welcome people to an event.", "lift heavy objects.", "commit a robbery.", "keep a horse from straying."], "a": 1},
+{"q": "The article provoked a lively discussion on the Middle East. This means that", "o": ["it brought about a discussion.", "it analyzed previous discussions.", "it stopped further discussion.", "it angered the people who were already discussing."], "a": 0},
+{"q": "A jubilee celebration is most likely to take place", "o": ["on the day after a holiday.", "on New Year's Day.", "on the fiftieth anniversary of an event.", "on someone's sixtieth birthday."], "a": 2},
+{"q": "Sunni Ali Ber reigned over his small kingdom in Western Africa for twenty-eight years. For twenty-eight years, Sunni Ali Ber", "o": ["lived in the kingdom.", "was not allowed in the kingdom.", "fought with the kingdom.", "ruled the kingdom."], "a": 3},
+{"q": "The Australian desert is dominated by snakes and lizards. This means that", "o": ["snakes and lizards are always preyed upon in the Australian desert.", "snakes and lizards are found only in the Australian desert.", "there are very many snakes and lizards in the Australian desert.", "there are very few snakes and lizards in the Australian desert."], "a": 2},
+{"q": "To abdicate the presidency is to", "o": ["long for it.", "try to be elected to it.", "give it up.", "be awarded it."], "a": 2},
+{"q": "Someone who is kin to you is", "o": ["tolerant.", "good-hearted.", "helpful to you.", "related to you."], "a": 3},
+{"q": "Because the president had pardoned him, the prisoner", "o": ["was severely punished.", "was given another trial.", "was set free.", "was pronounced not guilty."], "a": 2},
+{"q": "When Jason assumed the role of secretary, he", "o": ["challenged the secretary.", "took on the secretary's duties.", "refused to be the secretary anymore.", "wondered if the group needed a secretary."], "a": 1},
+{"q": "If a film has a provocative ending, the ending", "o": ["makes the audience think.", "is a disappointment.", "bores the audience.", "is easy to predict."], "a": 0},
+{"q": "When taxes were raised, the people rioted. Rioted means", "o": ["wrote letters of complaint.", "shouted angrily in the streets.", "overthrew the government.", "lost hope."], "a": 1},
+{"q": "High spirits reign during the annual carnival. Reign means", "o": ["are dampened.", "ride in a parade.", "are widespread.", "rebel."], "a": 2},
+{"q": "Brandon bungled the job and had to do it again. This means that he", "o": ["forgot to do the job.", "stole the job from a friend.", "told everyone what a hateful job it was.", "did not do a skillful job."], "a": 3},
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

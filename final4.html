@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 5 - Final Test 4 (Lessons 1&ndash;20)</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 5 &mdash; Final Test 4 (Lessons 1&ndash;20)</h1>
+<p>Read the passage. Choose the best answer for each sentence or question about a bold word.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Test: F4 &nbsp;·&nbsp; Questions: 12 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div class="passage">
+    <h2>Very Grim Fairy Tales</h2>
+    <p>Folk tales and fairy tales are often considered children's entertainment. You are probably familiar with such stories as Cinderella and Rumplestiltskin. As originally told, these folk tales were different from the stories that you know. Many of our long-ago <b>ancestors</b> told these stories not only to entertain their friends and families, but also to <b>establish</b> guidelines for proper behavior.</p>
+    <p>In 1806, two brothers named Jacob and Wilhelm Grimm were inspired to start collecting and <b>preserving</b> the stories of their homeland. Very <b>methodically</b>, they collected and recorded more than two hundred tales. Today we know this collection as <i>Grimm's Fairy Tales</i>.</p>
+    <p>The original stories bear a general <b>likeness</b> to the versions you probably know. The most <b>significant</b> characters have some sort of hardship, poverty, or <b>disaster</b> to overcome. They are certain to overcome their <b>afflictions</b>, however, because they are kind-hearted, clever, and hardworking. And in the end, they do. They become wealthy, notable, or they <b>liberate</b> their loved ones from horrible spells or villains.</p>
+    <p>The losers are <b>foolhardy</b> and greedy. In both the older and newer versions, the wicked live unhappily ever after. But the original tales were much more <b>grim</b>. In <b>painstaking</b> detail, the storytellers described the horrible punishments inflicted on the wicked. The lesson of the story and the price of ignoring it could not be easily forgotten.</p>
+  </div>
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "F4";
+const LESSON_NUM = 114;
+const NO_SHUFFLE = true;
+const NO_SAVE = true;
+const RESULT_LABEL = "Final Test 4";
+const QUESTIONS = [
+{"q": "Which of the following could be your <b>ancestors</b>?", "o": ["your closest friends", "your teachers", "your children and grandchildren", "your grandparents and great-grandparents"], "a": 3},
+{"q": "In this passage, <b>establish</b> means", "o": ["prove.", "found.", "set up.", "remove."], "a": 2},
+{"q": "What did the Grimms do to <b>preserve</b> the stories of their homeland?", "o": ["They collected and recorded them.", "They read them aloud.", "They gave them away.", "They made movies out of them."], "a": 0},
+{"q": "The Grimms were <b>methodical</b> about their task. What does this mean?", "o": ["They did not want to complete their task.", "They did not tell anyone about their task.", "They would not allow anyone to help with their task.", "They were careful and orderly with their task."], "a": 3},
+{"q": "In this passage, <b>likeness</b> means", "o": ["similarity.", "portrait.", "photograph.", "difference."], "a": 0},
+{"q": "What are the most <b>significant</b> characters?", "o": ["the characters that appear most often", "the oldest characters", "the most important characters", "the most wicked characters"], "a": 2},
+{"q": "What does <b>disaster</b> mean in this passage?", "o": ["a brief meeting", "a great misfortune", "a slight illness", "a foreign language"], "a": 1},
+{"q": "The story characters must overcome their <b>afflictions</b>. A SYNONYM for <b>affliction</b> is", "o": ["suffering.", "fear.", "nervousness.", "tiredness."], "a": 0},
+{"q": "Some characters <b>liberate</b> their loved ones from spells. What is a SYNONYM for <b>liberate</b>?", "o": ["lose", "transform", "teach", "free"], "a": 3},
+{"q": "An ANTONYM for <b>foolhardy</b> is", "o": ["mischievous.", "hilarious.", "wise.", "strong."], "a": 2},
+{"q": "According to the passage, the original tales were more <b>grim</b>. This means that the original tales were more", "o": ["interesting.", "frivolous.", "true.", "disturbing."], "a": 3},
+{"q": "<b>Painstaking</b> details", "o": ["are not important.", "show great effort.", "are easy to collect.", "are hurtful to read."], "a": 1}
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

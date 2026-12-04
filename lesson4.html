@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 5 - Lesson 4 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 5 &mdash; Lesson 4 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L4 &nbsp;·&nbsp; Questions: 29 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L4";
+const LESSON_NUM = 4;
+const QUESTIONS = [
+{"q": "Find a SYNONYM for each bold word. What can be used to sever the cords on a package?", "o": ["untie", "tie", "cut", "rewrap"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. The ski jumper was jubilant when he saw his score.", "o": ["discouraged", "thrilled", "angry", "nervous"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. Is this scale accurate?", "o": ["correct", "broken", "fast", "slow"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. The cruise ship will depart within the hour.", "o": ["arrive", "leave", "sink", "board"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. When he stopped attending study group sessions, his grades deteriorated.", "o": ["worsened", "remained", "improved", "recovered"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. The city needs a new bicycle course.", "o": ["shop", "rack", "rider", "path"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. The weather channel informed us to expect a heavy gale during the night.", "o": ["snow", "rain", "wind", "hail"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. The Barrys voyaged from Hawaii to San Francisco.", "o": ["sailed", "flew", "hiked", "chatted"], "a": 0},
+{"q": "Find an ANTONYM for each bold word. A look of despair crossed her face when we did not find the lost dog.", "o": ["worry", "hopefulness", "confusion", "amusement"], "a": 1},
+{"q": "Find an ANTONYM for each bold word. The Van Pragues planned their departure for Tuesday.", "o": ["party", "appointment", "flight", "arrival"], "a": 3},
+{"q": "Find an ANTONYM for each bold word. A brisk walk revived Patrice.", "o": ["entertained", "excited", "tired", "bored"], "a": 2},
+{"q": "Find an ANTONYM for each bold word. The music expressed everyone's jubilation.", "o": ["contentment", "confusion", "sorrow", "delight"], "a": 2},
+{"q": "Find an ANTONYM for each bold word. The alligator's approximate weight is 150 pounds.", "o": ["highest", "exact", "estimated", "lowest"], "a": 1},
+{"q": "Ilyse navigated her raft down the Zambezi River. What does navigated mean in this sentence?", "o": ["directed", "lost", "deflated", "carried"], "a": 0},
+{"q": "The moon sat just above the horizon. The moon", "o": ["rose from behind a cloud.", "sat low in the sky.", "was full.", "was difficult to see."], "a": 1},
+{"q": "My father becomes nostalgic when he", "o": ["tries a new recipe.", "works late at the office.", "looks at old photographs with his sister.", "plays basketball at the gym."], "a": 2},
+{"q": "What is the best course to take if you have a bad cold? What does course mean in this sentence?", "o": ["a type of medicine", "a subject at school", "a vacation", "a way of acting"], "a": 3},
+{"q": "A map is accurate if it is", "o": ["large.", "correct.", "colorful.", "new."], "a": 1},
+{"q": "To get ready for a voyage, you would be most likely to", "o": ["order a cake.", "paint the house.", "pack a suitcase.", "study hard."], "a": 2},
+{"q": "When Mr. Russo moved, he hated to sever his relationships with his neighbors. In this sentence, what does sever mean?", "o": ["break", "strain", "begin again", "talk about"], "a": 0},
+{"q": "Which of the following is a horizontal line?", "o": ["a dotted line slanting upward", "a solid line slanting upward", "a vertical line", "a horizontal line"], "a": 3},
+{"q": "The Institute of Navigation publishes journals, hosts conferences, and grants awards. Who might be interested in joining this organization?", "o": ["sailors and pilots", "scientists and inventors", "teachers and principals", "doctors and nurses"], "a": 0},
+{"q": "When you are at your destination, you are", "o": ["at the beginning of your journey.", "in the middle of your journey.", "at the end of your journey.", "in a place you have never been."], "a": 2},
+{"q": "Movies can create feelings of nostalgia if they are", "o": ["set in unfamiliar countries.", "about events that are strange and confusing.", "full of excitement and suspense.", "about past events that people remember fondly."], "a": 3},
+{"q": "Which situation is most likely to make someone despair?", "o": ["losing one's house in a flood", "doing yard work", "getting a slight sunburn", "waiting for a bus"], "a": 0},
+{"q": "Gales of laughter are", "o": ["unkind.", "strong and noisy.", "low and quiet.", "short and shrill."], "a": 1},
+{"q": "Which of the following was probably drawn with the greatest accuracy?", "o": ["a sketch of a fountain", "a cartoon of a famous person", "a textbook diagram of a fish", "a storybook character"], "a": 2},
+{"q": "Jonathan is working on a final paper for his zoology course. Which word means about the same as course?", "o": ["teacher", "project", "partner", "class"], "a": 3},
+{"q": "To revive a fashion style is to", "o": ["invent a new style.", "make fun of a silly style.", "bring back a style that was in fashion at an earlier time.", "predict which styles will be in fashion in the future."], "a": 2},
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>
